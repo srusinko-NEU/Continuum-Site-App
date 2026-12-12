@@ -226,27 +226,56 @@
       transform-origin: center;
       transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .header-nav-link[href="#keynote"]::after {
-      background-color: #F59E0B;
-    }
     .header-nav-link.is-active {
-      color: #FFFFFF;
-    }
-    .header-nav-link[href="#keynote"].is-active {
-      color: #FCD34D;
+      color: #0F172A;
+      font-weight: 600;
     }
     .header-nav-link.is-active::after {
       transform: scaleX(1);
     }
     .mobile-link.is-active {
-      color: #FFFFFF;
+      color: #0F172A;
       font-weight: 600;
       padding-left: 0.75rem;
       border-left: 2px solid #2563EB;
     }
-    .mobile-link[href="#keynote"].is-active {
-      color: #FCD34D;
-      border-left-color: #F59E0B;
+
+    /* Single-Page US Letter Print Styles for Executive Brief */
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 0.4in;
+      }
+      html, body {
+        background: #ffffff !important;
+        color: #0F172A !important;
+        overflow: visible !important;
+        height: auto !important;
+      }
+      body.printing-onepager > *:not(#onepager-modal) {
+        display: none !important;
+      }
+      body.printing-onepager #onepager-modal {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        max-height: none !important;
+      }
+      body.printing-onepager #onepager-modal .no-print {
+        display: none !important;
+      }
+      body.printing-onepager #onepager-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+      }
     }
 
     /* EQ Animation */
@@ -314,43 +343,33 @@
 <body class="bg-obsidian text-slate-200 font-sans antialiased selection:bg-cobalt selection:text-white bg-obsidian-grid min-h-screen w-full overflow-x-clip flex flex-col">
 
   <!-- ==================== EXECUTIVE NAVIGATION ==================== -->
-  <header class="fixed top-0 left-0 right-0 z-50 bg-[#090A0F]/90 backdrop-blur-md border-b border-slate-800/80">
-    <div class="max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-x-8">
       
-      <!-- Brand Wordmark (Mobile-Safe Spatial Moat) -->
-      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 shrink lg:mr-4 xl:mr-8 2xl:mr-10">
-        <a href="#" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
-          <div class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-md border border-cobalt/60 bg-cobalt/10 flex items-center justify-center font-mono text-[11px] sm:text-xs text-cobalt font-semibold group-hover:border-cobalt group-hover:bg-cobalt/20 transition-all">
-            C/DX
-          </div>
-          <div class="flex flex-col min-w-0">
-            <span class="font-mono text-xs sm:text-sm tracking-wider font-bold text-white uppercase truncate">
-              Continuum DX
-            </span>
-            <span class="font-mono text-[9px] sm:text-[10px] tracking-wider sm:tracking-widest text-slate-400 uppercase truncate max-w-[175px] sm:max-w-none">Strategic Advisory & AI CoE Overlay</span>
-          </div>
-        </a>
-      </div>
+      <!-- Brand Wordmark (Explicit flex-shrink-0 Moat) -->
+      <a href="#" class="flex items-center gap-2.5 flex-shrink-0 whitespace-nowrap group">
+        <div class="w-8 h-8 shrink-0 rounded-md border border-slate-900 bg-slate-900 flex items-center justify-center font-mono text-[11px] text-white font-bold group-hover:bg-cobalt group-hover:border-cobalt transition-colors">
+          C/DX
+        </div>
+        <span class="font-mono text-xs sm:text-sm tracking-[0.12em] font-bold text-slate-950 uppercase whitespace-nowrap">
+          CONTINUUM-DX
+        </span>
+      </a>
 
-      <!-- Desktop Nav Links (Trimmed 4 Focused Pillars) -->
-      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center lg:gap-x-5 xl:gap-x-7 2xl:gap-x-9 text-xs xl:text-sm font-medium text-slate-300 whitespace-nowrap">
-        <a href="#ecosystem" data-nav-target="ecosystem" class="header-nav-link hover:text-white">Ecosystem</a>
-        <a href="#space-between" data-nav-target="space-between" class="header-nav-link hover:text-white">How It Works</a>
-        <a href="#architecture-702010" data-nav-target="architecture-702010" class="header-nav-link hover:text-white">70/20/10 Architecture</a>
-        <a href="#overlay-model" data-nav-target="overlay-model" class="header-nav-link hover:text-white">Advisory Scope</a>
+      <!-- Desktop & Tablet Nav Links (768px-1440px Safe Spacing) -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-x-8 whitespace-nowrap text-xs lg:text-[13px] xl:text-sm font-medium text-slate-600">
+        <a href="#gartner-priorities" data-nav-target="gartner-priorities" class="header-nav-link hover:text-slate-950">Priorities</a>
+        <a href="#gartner-diagnostic" data-nav-target="gartner-diagnostic" class="header-nav-link hover:text-slate-950">Diagnostic</a>
+        <a href="#audit-cadence" data-nav-target="audit-cadence" class="header-nav-link hover:text-slate-950">Cadence</a>
+        <a href="#overlay-model" data-nav-target="overlay-model" class="header-nav-link hover:text-slate-950">Scope</a>
       </nav>
 
-      <!-- Dual-Track Funnel Actions & Mobile Toggle -->
-      <div class="flex items-center gap-2 sm:gap-3 lg:pl-5 xl:pl-7 2xl:pl-8 lg:ml-4 xl:ml-6 sm:border-l sm:border-slate-800 flex-shrink-0">
-        <button type="button" onclick="openWhitePaperModal()" class="hidden sm:inline-flex items-center gap-2 px-3 md:px-3.5 py-2 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-slate-500 font-mono text-[11px] font-semibold tracking-wider text-slate-200 hover:text-white transition-all whitespace-nowrap">
-          <span class="w-1.5 h-1.5 rounded-full bg-emeraldGuard"></span>
-          <span>2026 White Paper</span>
+      <!-- Single Primary Action & Mobile Toggle -->
+      <div class="flex items-center gap-3 flex-shrink-0">
+        <button type="button" onclick="openTriageModal()" class="hidden md:inline-flex items-center gap-1.5 justify-center px-4 py-2 text-xs font-mono font-semibold tracking-wider uppercase text-white bg-slate-900 hover:bg-cobalt rounded-md transition-colors whitespace-nowrap shadow-sm">
+          <span>Book Scoping Triage</span>
         </button>
-        <a href="#diagnostic-intake" class="hidden md:inline-flex items-center gap-1.5 justify-center px-3.5 lg:px-4 xl:px-5 py-2 text-xs font-mono font-semibold tracking-wider uppercase text-white bg-cobalt hover:bg-cobalt-hover rounded-lg transition-all shadow-md shadow-cobalt/25 whitespace-nowrap">
-          <span>Advisory Diagnostic</span>
-          <span aria-hidden="true">&rarr;</span>
-        </a>
-        <button id="mobile-toggle" aria-label="Toggle navigation menu" class="lg:hidden p-2 -mr-1 text-slate-300 hover:text-white focus:outline-none">
+        <button id="mobile-toggle" aria-label="Toggle navigation menu" class="md:hidden p-2 -mr-1 text-slate-700 hover:text-slate-950 focus:outline-none">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
           </svg>
@@ -359,106 +378,475 @@
 
     </div>
 
-    <!-- Mobile & Tablet Drawer -->
-    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-800 bg-[#090A0F] px-4 sm:px-6 py-5 space-y-3.5 max-h-[calc(100vh-4rem)] overflow-y-auto">
-      <a href="#ecosystem" data-nav-target="ecosystem" class="mobile-link block py-1.5 text-sm font-medium text-slate-300 hover:text-white transition-all">Ecosystem</a>
-      <a href="#space-between" data-nav-target="space-between" class="mobile-link block py-1.5 text-sm font-medium text-slate-300 hover:text-white transition-all">How It Works</a>
-      <a href="#architecture-702010" data-nav-target="architecture-702010" class="mobile-link block py-1.5 text-sm font-medium text-slate-300 hover:text-white transition-all">70/20/10 Architecture</a>
-      <a href="#overlay-model" data-nav-target="overlay-model" class="mobile-link block py-1.5 text-sm font-medium text-slate-300 hover:text-white transition-all">Advisory Scope</a>
-      <div class="pt-4 mt-2 border-t border-slate-800 space-y-2.5">
-        <button type="button" onclick="openWhitePaperModal(); document.getElementById('mobile-menu').classList.add('hidden');" class="w-full py-3 text-xs font-mono uppercase tracking-wider bg-slate-900 border border-slate-700 text-slate-200 rounded-lg font-semibold flex items-center justify-center gap-2">
-          <span class="w-1.5 h-1.5 rounded-full bg-emeraldGuard"></span>
-          <span>2026 White Paper</span>
+    <!-- Mobile Drawer (<768px) -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 sm:px-6 py-5 space-y-3.5 max-h-[calc(100vh-4rem)] overflow-y-auto shadow-lg">
+      <a href="#gartner-priorities" data-nav-target="gartner-priorities" class="mobile-link block py-1.5 text-sm font-medium text-slate-700 hover:text-slate-950 transition-all">01. Gartner Priority Mapping</a>
+      <a href="#gartner-diagnostic" data-nav-target="gartner-diagnostic" class="mobile-link block py-1.5 text-sm font-medium text-slate-700 hover:text-slate-950 transition-all">02. Readiness Diagnostic</a>
+      <a href="#audit-cadence" data-nav-target="audit-cadence" class="mobile-link block py-1.5 text-sm font-medium text-slate-700 hover:text-slate-950 transition-all">03. 3-Week Cadence</a>
+      <a href="#overlay-model" data-nav-target="overlay-model" class="mobile-link block py-1.5 text-sm font-medium text-slate-700 hover:text-slate-950 transition-all">Advisory Scope</a>
+      <div class="pt-4 mt-2 border-t border-slate-200 space-y-2.5">
+        <button type="button" onclick="openTriageModal(); document.getElementById('mobile-menu').classList.add('hidden');" class="w-full py-3.5 text-xs font-mono uppercase tracking-wider bg-slate-900 hover:bg-cobalt text-white rounded-md font-semibold">
+          Book 30-Min Scoping Triage &rarr;
         </button>
-        <a href="#diagnostic-intake" data-nav-target="diagnostic-intake" class="mobile-link block w-full text-center py-3.5 text-xs font-mono uppercase tracking-wider bg-cobalt text-white rounded-lg font-semibold shadow-lg shadow-cobalt/20">Advisory Diagnostic &rarr;</a>
+        <button type="button" onclick="openExecutiveOnePager(); document.getElementById('mobile-menu').classList.add('hidden');" class="w-full py-3 text-xs font-mono uppercase tracking-wider bg-slate-100 border border-slate-300 text-slate-800 rounded-md font-semibold">
+          View Printable 1-Page Executive Brief
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- ==================== HERO SECTION ==================== -->
-  <section class="relative pt-28 pb-24 sm:pt-36 sm:pb-28 md:pt-44 md:pb-32 lg:pt-48 lg:pb-36 xl:pt-52 xl:pb-40 2xl:pt-56 2xl:pb-44 px-4 sm:px-6 lg:px-8 border-b border-slate-800/80 overflow-hidden bg-[#090A0F]">
-    <!-- Ambient Film Backdrop with Directional Text-Protection Scrim -->
-    <div class="absolute inset-0 pointer-events-none overflow-hidden">
-      <video id="hero-ambient-video" autoplay loop muted playsinline poster="/assets/commercial/skybridge_dawn.jpg" class="w-full h-full object-cover opacity-60 contrast-[1.12] brightness-[1.15] saturate-[1.15] transition-all duration-500">
-        <source src="/assets/videos/continuum_hero_ambient.mp4" type="video/mp4">
-      </video>
-      <div class="absolute inset-0 bg-gradient-to-r from-obsidian/90 via-obsidian/55 to-obsidian/20"></div>
-      <div class="absolute inset-0 bg-gradient-to-b from-obsidian/50 via-transparent to-obsidian/90"></div>
-      <div class="absolute inset-0 radial-glow-cobalt opacity-70"></div>
-    </div>
+  <!-- ==================== HERO SECTION: PHASE 1 AUDIT BRIEF ==================== -->
+  <section id="hero" class="relative pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 px-4 sm:px-6 lg:px-8 border-b border-slate-200 bg-[#F8FAFC] text-slate-900 w-full">
+    <div class="max-w-7xl 2xl:max-w-[1440px] mx-auto">
+      <div class="max-w-5xl">
+        <!-- Eyebrow -->
+        <div class="font-mono text-xs tracking-[0.14em] uppercase text-cobalt font-semibold mb-4">
+          PHASE 1: 3-WEEK AI DXMM READINESS AUDIT
+        </div>
 
-    <button id="hero-ambient-toggle" type="button" onclick="toggleHeroAmbient()" aria-pressed="false" class="inline-flex items-center gap-2 absolute bottom-4 right-4 sm:bottom-5 sm:right-6 z-20 px-3 py-1.5 rounded-md bg-slate-900/85 hover:bg-slate-800 border border-slate-700/80 text-slate-300 hover:text-white font-mono text-[10px] uppercase tracking-wider backdrop-blur-sm transition-all shadow-lg">
-      <span id="hero-ambient-dot" class="w-1.5 h-1.5 rounded-full bg-emeraldGuard"></span>
-      <span id="hero-ambient-label">Pause Ambient Film</span>
-    </button>
+        <!-- Executive Headline -->
+        <h1 class="font-serif text-[2.35rem] sm:text-5xl md:text-6xl lg:text-[4.25rem] text-slate-950 font-normal leading-[1.06] tracking-tight mb-6">
+          Govern Your Agents. Surface Hidden Costs. Build the Control Layer Before You Scale.
+        </h1>
 
-    <div class="relative z-10 max-w-5xl xl:max-w-6xl 2xl:max-w-7xl mx-auto">
-      
-      <!-- Nonbranded Market Identifier & Kicker -->
-      <div class="inline-flex flex-wrap items-center gap-2 sm:gap-2.5 px-3 sm:px-4 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/80 mb-5 sm:mb-6 backdrop-blur-sm max-w-full">
-        <span class="w-2 h-2 rounded-full bg-emeraldGuard animate-pulse shrink-0"></span>
-        <span class="font-mono text-[10px] sm:text-xs tracking-wider sm:tracking-widest uppercase text-slate-300">
-          Enterprise AI Governance &middot; <strong class="text-white font-bold">Strategic AI CoE Overlay</strong>
-        </span>
+        <!-- Executive Subheadline -->
+        <p class="text-base sm:text-lg lg:text-xl text-slate-600 max-w-3xl leading-relaxed mb-8 sm:mb-10">
+          35% of enterprises remain locked in AI pilot mode, and 60% face unforeseen agentic cost overruns. Most digital teams can demo an AI pilot&mdash;fewer can show who owns each agent, what it costs per outcome, and who can shut it down. Get that baseline in 3 weeks.
+        </p>
       </div>
 
-      <!-- Category Identifier Eyebrow directly paired with the core thesis -->
-      <div class="font-mono text-[11px] sm:text-xs md:text-sm text-cobalt tracking-wider sm:tracking-widest uppercase font-bold mb-3 flex flex-wrap items-center gap-2">
-        <span class="px-2.5 py-0.5 rounded bg-cobalt/15 border border-cobalt/40 text-white">CATEGORY IDENTIFIER: AI COE</span>
-        <span class="text-slate-400">The Enterprise Operating Model Moat</span>
+      <!-- 3-Column Executive Fact Strip (Architectural Hairline Borders) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 border border-slate-300 bg-white divide-y md:divide-y-0 md:divide-x divide-slate-200 mb-8 sm:mb-10 shadow-sm">
+        <div class="p-5 sm:p-6">
+          <div class="font-mono text-lg sm:text-xl font-bold text-slate-950 tabular-nums">$45,000 Fixed Fee</div>
+          <div class="text-xs sm:text-sm text-slate-600 mt-1">Up to 3 delivery pods &amp; 1 primary DXP stack</div>
+        </div>
+        <div class="p-5 sm:p-6">
+          <div class="font-mono text-lg sm:text-xl font-bold text-slate-950">3 Weeks</div>
+          <div class="text-xs sm:text-sm text-slate-600 mt-1">Rapid diagnostic (&lt;6 hrs/week from pod leads)</div>
+        </div>
+        <div class="p-5 sm:p-6">
+          <div class="font-mono text-lg sm:text-xl font-bold text-slate-950">VP / Director DXP Budget</div>
+          <div class="text-xs sm:text-sm text-slate-600 mt-1">Fits discretionary funds; Phase 2 credit eligible</div>
+        </div>
       </div>
 
-      <!-- Monumental Headline (5-Breakpoint Typography Scale) -->
-      <h1 class="font-serif text-[2.25rem] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-[6.25rem] text-white font-normal leading-[1.08] sm:leading-[1.05] tracking-tight mb-6 sm:mb-8">
-        Embedded AI Governance<br>
-        <span class="italic text-slate-400">Inside Active DXP Sprints.</span>
-      </h1>
-
-      <!-- Executive Core Thesis -->
-      <p class="text-base sm:text-lg md:text-xl lg:text-2xl text-slate-300 max-w-3xl 2xl:max-w-4xl leading-relaxed mb-8 sm:mb-10 font-light">
-        Continuum DX embeds principal architects directly inside already-funded DXP programs across <strong class="text-white font-semibold">Sitecore, Adobe, Contentful, and Salesforce</strong>. We wire automated brand QA, legal compliance gates, and multi-model routing straight into production sprints&mdash;without creating a new capital budget line or stalling release schedules.
-      </p>
-
-      <!-- Primary Action Row -->
+      <!-- Primary Conversion Actions + Executive One-Pager Trigger -->
       <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
-        <a href="#keynote" class="inline-flex items-center justify-center gap-3 px-5 sm:px-6 py-3.5 sm:py-4 bg-cobalt hover:bg-cobalt-hover text-white font-mono text-xs uppercase tracking-wider font-semibold rounded shadow-lg shadow-cobalt/30 transition-all text-center">
-          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          <span>Experience The Keynote (<span id="hero-keynote-duration" class="tabular-nums">2:07</span>)</span>
-        </a>
-        <a href="#overlay-model" class="inline-flex items-center justify-center px-5 sm:px-6 py-3.5 sm:py-4 bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 font-mono text-xs uppercase tracking-wider font-semibold rounded transition-all text-center">
-          How The Overlay Works
-        </a>
-        <a href="#diagnostic-intake" class="inline-flex items-center justify-center px-5 sm:px-6 py-3.5 sm:py-4 border border-cobalt/40 text-cobalt hover:text-white hover:bg-cobalt/10 font-mono text-xs uppercase tracking-wider font-semibold rounded transition-all text-center">
-          Advisory Diagnostic
-        </a>
+        <button type="button" onclick="openTriageModal()" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 bg-slate-950 hover:bg-cobalt text-white font-mono text-xs uppercase tracking-wider font-semibold rounded transition-colors shadow-sm text-center">
+          <span>Book 30-Min Scoping &amp; Exposure Triage</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+        <button type="button" onclick="scrollToReadinessDiagnostic()" class="inline-flex items-center justify-center gap-2 px-6 py-4 bg-white hover:bg-slate-100 border border-slate-300 hover:border-slate-400 text-slate-900 font-mono text-xs uppercase tracking-wider font-semibold rounded transition-colors text-center">
+          <span>Run 90-Second Readiness Diagnostic</span>
+        </button>
+        <button type="button" onclick="openExecutiveOnePager()" class="inline-flex items-center justify-center gap-2 px-4 py-4 bg-transparent hover:bg-slate-200/70 border border-slate-300 text-slate-700 hover:text-slate-950 font-mono text-[11px] uppercase tracking-wider font-semibold rounded transition-colors text-center">
+          <svg class="w-4 h-4 fill-none stroke-current shrink-0" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span>View Printable 1-Page Executive Brief (For CIO / CFO Sharing)</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 01. GARTNER DEC 2 PRIORITY MAPPING ==================== -->
+  <section id="gartner-priorities" class="custom-scroll-clear py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 border-b border-slate-200 bg-white text-slate-900 w-full">
+    <div class="max-w-7xl 2xl:max-w-[1440px] mx-auto">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+        <div class="max-w-3xl">
+          <div class="font-mono text-xs text-cobalt font-semibold uppercase tracking-widest mb-3">01. Gartner Priority Mapping</div>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-slate-950 font-normal leading-tight mb-4">
+            Mapped to Gartner's December 2026 Enterprise AI Priorities
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Every diagnostic workstream in the 3-week audit maps directly to three executive governance controls required before scaling production AI across digital delivery pods.
+          </p>
+        </div>
+
+        <!-- Interactive Pillar Filter -->
+        <div class="flex flex-wrap items-center gap-2 shrink-0" role="tablist" aria-label="Filter Gartner priorities">
+          <button type="button" data-gp-filter="all" onclick="filterGartnerPriorities('all')" class="gp-filter-btn px-3.5 py-2 rounded font-mono text-xs font-semibold bg-slate-950 text-white border border-slate-950 transition-colors">All 3 Priorities</button>
+          <button type="button" data-gp-filter="role" onclick="filterGartnerPriorities('role')" class="gp-filter-btn px-3.5 py-2 rounded font-mono text-xs font-semibold bg-slate-50 text-slate-700 hover:text-slate-950 border border-slate-300 transition-colors">1. Govern by Role</button>
+          <button type="button" data-gp-filter="finops" onclick="filterGartnerPriorities('finops')" class="gp-filter-btn px-3.5 py-2 rounded font-mono text-xs font-semibold bg-slate-50 text-slate-700 hover:text-slate-950 border border-slate-300 transition-colors">2. AI FinOps</button>
+          <button type="button" data-gp-filter="control" onclick="filterGartnerPriorities('control')" class="gp-filter-btn px-3.5 py-2 rounded font-mono text-xs font-semibold bg-slate-50 text-slate-700 hover:text-slate-950 border border-slate-300 transition-colors">3. Control Layer</button>
+        </div>
       </div>
 
-      <!-- Trust Metrics & In-Flight Benchmarks -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 xl:gap-8 pt-10 sm:pt-14 mt-10 sm:mt-14 border-t border-slate-800/80">
-        <div>
-          <div class="font-mono text-2xl sm:text-3xl font-bold text-white">0</div>
-          <div class="text-xs text-slate-400 mt-1">New Budget Lines Required (Overlay embeds into existing programs)</div>
+      <!-- 3-Column Executive Matrix -->
+      <div class="border border-slate-300 bg-white shadow-sm overflow-hidden">
+        <!-- Desktop Table Header -->
+        <div class="hidden md:grid md:grid-cols-12 bg-slate-950 text-white font-mono text-[11px] uppercase tracking-wider font-semibold">
+          <div class="col-span-4 px-6 py-4 border-r border-slate-800">Priority</div>
+          <div class="col-span-4 px-6 py-4 border-r border-slate-800">What We Audit</div>
+          <div class="col-span-4 px-6 py-4">Decision You Unlock</div>
         </div>
-        <div>
-          <div class="font-mono text-2xl sm:text-3xl font-bold text-emeraldGuard">Policy-Gated</div>
-          <div class="text-xs text-slate-400 mt-1">Programmatic Policy Gates &amp; HITL Brand Guardrails</div>
-        </div>
-        <div class="relative group">
-          <div class="flex items-center gap-2">
-            <div class="font-mono text-2xl sm:text-3xl font-bold text-cobalt">65%</div>
-            <button type="button" onclick="document.getElementById('latency-methodology-note').classList.toggle('hidden')" aria-label="View benchmark methodology note" title="Modeled across multi-brand DXP editorial pipelines comparing pre- vs. post-control-gate and automated QA deployments." class="w-5 h-5 sm:w-4 sm:h-4 rounded border border-cobalt/40 bg-cobalt/10 text-cobalt hover:bg-cobalt hover:text-white font-mono text-[10px] font-bold flex items-center justify-center transition-colors">i</button>
+
+        <!-- Row 1: Govern AI Agents by Role -->
+        <div data-gp-row="role" class="gp-row grid grid-cols-1 md:grid-cols-12 border-t border-slate-200 divide-y md:divide-y-0 md:divide-x divide-slate-200 transition-colors hover:bg-slate-50/80">
+          <div class="md:col-span-4 p-5 sm:p-6">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-cobalt font-bold mb-1.5">Priority 01 · Accountability</div>
+            <h3 class="font-serif text-xl sm:text-2xl text-slate-950 leading-snug mb-2">1. Govern AI Agents by Role</h3>
+            <div class="flex flex-wrap gap-1.5 mt-3 font-mono text-[10px] text-slate-700">
+              <span class="px-2 py-0.5 bg-slate-100 border border-slate-200 rounded">Personal Copilots</span>
+              <span class="px-2 py-0.5 bg-slate-100 border border-slate-200 rounded">Process Agents</span>
+              <span class="px-2 py-0.5 bg-slate-100 border border-slate-200 rounded">Role Agents</span>
+            </div>
           </div>
-          <div class="text-xs text-slate-400 mt-1">Reduction in Content Review &amp; Production Latency</div>
-          <div id="latency-methodology-note" class="hidden group-hover:block mt-2 p-2.5 rounded-lg bg-slate-900/95 border border-slate-700 font-mono text-[10px] text-slate-300 leading-relaxed shadow-xl">
-            Benchmark basis: modeled across multi-brand DXP editorial pipelines comparing pre- vs. post-governance-gate &amp; automated HITL QA deployments.
+          <div class="md:col-span-4 p-5 sm:p-6">
+            <div class="md:hidden font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-1.5">What We Audit</div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Inventory every named and shadow agent across your DXP stack, classified into Gartner's 3 tiers: Personal agents (employee), Process agents (workflow), and Role agents (enterprise-facing). Record owner, data reach, and autonomous decision rights.
+            </p>
+          </div>
+          <div class="md:col-span-4 p-5 sm:p-6 bg-slate-50/60">
+            <div class="md:hidden font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-1.5">Decision You Unlock</div>
+            <div class="font-mono text-xs text-slate-950 font-bold mb-1.5">Delivered: Role Governance Map</div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              A Role Governance Map separating agents cleared to scale, restricted to assist-only, or slated for retirement.
+            </p>
           </div>
         </div>
-        <div>
-          <div class="font-mono text-2xl sm:text-3xl font-bold text-amberGold">Transferable</div>
-          <div class="text-xs text-slate-400 mt-1">Reusable governance playbooks, QA gates, and capability handoff across business units</div>
+
+        <!-- Row 2: Unearth Hidden Costs & Shift to Cost-per-Outcome -->
+        <div data-gp-row="finops" class="gp-row grid grid-cols-1 md:grid-cols-12 border-t border-slate-200 divide-y md:divide-y-0 md:divide-x divide-slate-200 transition-colors hover:bg-slate-50/80">
+          <div class="md:col-span-4 p-5 sm:p-6">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-emerald-700 font-bold mb-1.5">Priority 02 · Economics</div>
+            <h3 class="font-serif text-xl sm:text-2xl text-slate-950 leading-snug mb-2">2. Unearth Hidden Costs &amp; Shift to Cost-per-Outcome (AI FinOps)</h3>
+            <div class="flex flex-wrap gap-1.5 mt-3 font-mono text-[10px] text-slate-700">
+              <span class="px-2 py-0.5 bg-slate-100 border border-slate-200 rounded">Token Attribution</span>
+              <span class="px-2 py-0.5 bg-slate-100 border border-slate-200 rounded">Connector Overhead</span>
+              <span class="px-2 py-0.5 bg-slate-100 border border-slate-200 rounded">Rework Cost</span>
+            </div>
+          </div>
+          <div class="md:col-span-4 p-5 sm:p-6">
+            <div class="md:hidden font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-1.5">What We Audit</div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Price full post-deployment run cost beyond models and tokens&mdash;licenses, multivendor DXP connectors, prompt-drift rework, human review hours, oversight overhead, and workforce enablement.
+            </p>
+          </div>
+          <div class="md:col-span-4 p-5 sm:p-6 bg-slate-50/60">
+            <div class="md:hidden font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-1.5">Decision You Unlock</div>
+            <div class="font-mono text-xs text-slate-950 font-bold mb-1.5">Delivered: AI FinOps &amp; Cost-per-Outcome Model</div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              An AI FinOps &amp; Cost-per-Outcome model exposing redundant spend you can cut, consolidate, or reallocate to fund Phase 2.
+            </p>
+          </div>
+        </div>
+
+        <!-- Row 3: Build the Control Layer for Machine-Speed Scale -->
+        <div data-gp-row="control" class="gp-row grid grid-cols-1 md:grid-cols-12 border-t border-slate-200 divide-y md:divide-y-0 md:divide-x divide-slate-200 transition-colors hover:bg-slate-50/80">
+          <div class="md:col-span-4 p-5 sm:p-6">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-amber-700 font-bold mb-1.5">Priority 03 · Infrastructure</div>
+            <h3 class="font-serif text-xl sm:text-2xl text-slate-950 leading-snug mb-2">3. Build the Control Layer for Machine-Speed Scale</h3>
+            <div class="flex flex-wrap gap-1.5 mt-3 font-mono text-[10px] text-slate-700">
+              <span class="px-2 py-0.5 bg-slate-100 border border-slate-200 rounded">Kill Switches</span>
+              <span class="px-2 py-0.5 bg-slate-100 border border-slate-200 rounded">Data Perimeters</span>
+              <span class="px-2 py-0.5 bg-slate-100 border border-slate-200 rounded">Model Routing</span>
+            </div>
+          </div>
+          <div class="md:col-span-4 p-5 sm:p-6">
+            <div class="md:hidden font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-1.5">What We Audit</div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Stress-test approval gates, content supply-chain bottlenecks, identity kill switches/containment, data perimeters against context leaks, session-level spend caps, and private-vs-frontier model routing.
+            </p>
+          </div>
+          <div class="md:col-span-4 p-5 sm:p-6 bg-slate-50/60">
+            <div class="md:hidden font-mono text-[10px] uppercase tracking-widest text-slate-500 mb-1.5">Decision You Unlock</div>
+            <div class="font-mono text-xs text-slate-950 font-bold mb-1.5">Delivered: Day-1 Control Plane Design</div>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              An operational Control Plane design with named owners, permission tiers, and escalation paths your team runs on Day 1.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 02. AI DXMM & GARTNER READINESS DIAGNOSTIC ==================== -->
+  <section id="gartner-diagnostic" class="custom-scroll-clear py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 border-b border-slate-200 bg-[#F8FAFC] text-slate-900 w-full">
+    <div class="max-w-7xl 2xl:max-w-[1440px] mx-auto">
+      <div class="max-w-3xl mb-10 sm:mb-12">
+        <div class="font-mono text-xs text-cobalt font-semibold uppercase tracking-widest mb-3">02. AI DXMM &amp; Gartner Readiness Diagnostic</div>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-slate-950 font-normal leading-tight mb-4">
+          Model Your Readiness Score &amp; Exposure in 90 Seconds
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          Configure your active DXP environment, delivery pod scale, and control maturity below to calculate a live 70/20/10 readiness baseline, modeled annual rework exposure, and immediate risk flags.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 xl:gap-8 items-start">
+        <!-- LEFT PANEL: INTERACTIVE CONTROLS -->
+        <div class="lg:col-span-7 bg-white border border-slate-300 p-6 sm:p-8 space-y-7 shadow-sm">
+          <!-- 1 & 2: Primary DXP Stack + Active Digital Delivery Pods -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pb-6 border-b border-slate-200">
+            <div>
+              <label for="gd-dxp-stack" class="block font-mono text-xs uppercase tracking-wider font-bold text-slate-900 mb-2">
+                1. Primary DXP Stack
+              </label>
+              <select id="gd-dxp-stack" onchange="updateGartnerDiagnostic(true)" class="w-full bg-slate-50 border border-slate-300 rounded px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:border-cobalt">
+                <option value="SitecoreAI / XM Cloud">SitecoreAI / XM Cloud</option>
+                <option value="Adobe AEM">Adobe AEM</option>
+                <option value="Contentful">Contentful</option>
+                <option value="Optimizely">Optimizely</option>
+                <option value="Salesforce">Salesforce</option>
+                <option value="Multi-DXP / Other">Multi-DXP / Other</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label for="gd-pod-count" class="font-mono text-xs uppercase tracking-wider font-bold text-slate-900">
+                  2. Active Digital Delivery Pods
+                </label>
+                <span id="gd-pod-badge" class="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-slate-950 text-white tabular-nums">3 Pods</span>
+              </div>
+              <input id="gd-pod-count" type="range" min="1" max="10" value="3" oninput="updateGartnerDiagnostic(true)" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-cobalt mt-2">
+              <div class="flex justify-between font-mono text-[10px] text-slate-500 mt-1.5">
+                <span>1 Pod</span>
+                <span>3 Pods (Audit Cap)</span>
+                <span>10 Pods</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3: Agentic Footprint (Gartner's 3 Tiers) -->
+          <div class="pb-6 border-b border-slate-200">
+            <div class="font-mono text-xs uppercase tracking-wider font-bold text-slate-900 mb-3">
+              3. Active Agentic Footprint (Gartner 3 Tiers)
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="flex items-start gap-2.5 p-3.5 rounded border border-slate-300 bg-slate-50 hover:border-cobalt cursor-pointer transition-colors">
+                <input id="gd-tier-personal" type="checkbox" checked onchange="updateGartnerDiagnostic(true)" class="mt-0.5 w-4 h-4 rounded border-slate-300 text-cobalt focus:ring-cobalt">
+                <span>
+                  <span class="block font-mono text-xs font-bold text-slate-900">Personal Agents</span>
+                  <span class="block text-[11px] text-slate-600 leading-snug mt-0.5">Individual copilots &amp; writing assistants</span>
+                </span>
+              </label>
+
+              <label class="flex items-start gap-2.5 p-3.5 rounded border border-slate-300 bg-slate-50 hover:border-cobalt cursor-pointer transition-colors">
+                <input id="gd-tier-process" type="checkbox" checked onchange="updateGartnerDiagnostic(true)" class="mt-0.5 w-4 h-4 rounded border-slate-300 text-cobalt focus:ring-cobalt">
+                <span>
+                  <span class="block font-mono text-xs font-bold text-slate-900">Process Agents</span>
+                  <span class="block text-[11px] text-slate-600 leading-snug mt-0.5">Content workflow, tagging, localization, QA</span>
+                </span>
+              </label>
+
+              <label class="flex items-start gap-2.5 p-3.5 rounded border border-slate-300 bg-slate-50 hover:border-cobalt cursor-pointer transition-colors">
+                <input id="gd-tier-role" type="checkbox" onchange="updateGartnerDiagnostic(true)" class="mt-0.5 w-4 h-4 rounded border-slate-300 text-cobalt focus:ring-cobalt">
+                <span>
+                  <span class="block font-mono text-xs font-bold text-slate-900">Role Agents</span>
+                  <span class="block text-[11px] text-slate-600 leading-snug mt-0.5">Customer-facing or autonomous publishing</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 4: Governance & Control Maturity (Four 1-5 Sliders) -->
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="font-mono text-xs uppercase tracking-wider font-bold text-slate-900">
+                4. Governance &amp; Control Maturity (1 = Ad-Hoc &rarr; 5 = Automated)
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded border border-slate-200 bg-slate-50/70">
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="gd-ctrl-owner" class="text-xs font-semibold text-slate-900">Named Human Owner per Agent</label>
+                  <span id="gd-val-owner" class="font-mono text-xs font-bold text-cobalt tabular-nums">2 / 5</span>
+                </div>
+                <input id="gd-ctrl-owner" type="range" min="1" max="5" value="2" oninput="updateGartnerDiagnostic(true)" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-cobalt">
+              </div>
+
+              <div class="p-4 rounded border border-slate-200 bg-slate-50/70">
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="gd-ctrl-finops" class="text-xs font-semibold text-slate-900">Cost-per-Outcome &amp; Token Cap Tracking (AI FinOps)</label>
+                  <span id="gd-val-finops" class="font-mono text-xs font-bold text-cobalt tabular-nums">1 / 5</span>
+                </div>
+                <input id="gd-ctrl-finops" type="range" min="1" max="5" value="1" oninput="updateGartnerDiagnostic(true)" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-cobalt">
+              </div>
+
+              <div class="p-4 rounded border border-slate-200 bg-slate-50/70">
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="gd-ctrl-killswitch" class="text-xs font-semibold text-slate-900">Identity Kill Switches &amp; Escalation</label>
+                  <span id="gd-val-killswitch" class="font-mono text-xs font-bold text-cobalt tabular-nums">2 / 5</span>
+                </div>
+                <input id="gd-ctrl-killswitch" type="range" min="1" max="5" value="2" oninput="updateGartnerDiagnostic(true)" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-cobalt">
+              </div>
+
+              <div class="p-4 rounded border border-slate-200 bg-slate-50/70">
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="gd-ctrl-perimeter" class="text-xs font-semibold text-slate-900">Data Perimeters &amp; Brand Firewalls</label>
+                  <span id="gd-val-perimeter" class="font-mono text-xs font-bold text-cobalt tabular-nums">2 / 5</span>
+                </div>
+                <input id="gd-ctrl-perimeter" type="range" min="1" max="5" value="2" oninput="updateGartnerDiagnostic(true)" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-cobalt">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL: REAL-TIME SCORE & EXECUTIVE OUTPUT -->
+        <div class="lg:col-span-5 bg-slate-950 text-white border border-slate-800 p-6 sm:p-8 space-y-6 shadow-xl">
+          <!-- Overall Readiness Score & Stage -->
+          <div class="pb-5 border-b border-slate-800">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-slate-400">Overall AI DXMM Readiness Score</span>
+              <span id="gd-score-stack-label" class="font-mono text-[11px] text-cobalt font-semibold">SitecoreAI / XM Cloud</span>
+            </div>
+            <div class="flex items-baseline gap-2.5">
+              <span id="gd-score-total" class="font-mono text-5xl font-bold text-white tabular-nums">33</span>
+              <span class="font-mono text-sm text-slate-400">/ 100</span>
+            </div>
+            <div id="gd-maturity-stage" class="inline-block mt-3 px-3 py-1 rounded bg-amber-500/15 border border-amber-400/40 font-mono text-xs font-semibold text-amber-300">
+              Stage 2: Fragmented Departmental Pilots
+            </div>
+          </div>
+
+          <!-- 70 / 20 / 10 Gap Breakdown Bars -->
+          <div class="space-y-3.5 pb-5 border-b border-slate-800">
+            <div class="font-mono text-[11px] uppercase tracking-widest text-slate-400">70/20/10 Control Breakdown</div>
+            <div>
+              <div class="flex justify-between font-mono text-xs mb-1">
+                <span class="text-slate-300">Operating Moat (70%)</span>
+                <span id="gd-moat-val" class="text-blue-400 font-bold tabular-nums">25 / 70</span>
+              </div>
+              <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+                <div id="gd-moat-bar" class="h-full bg-cobalt transition-all duration-300" style="width: 36%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-mono text-xs mb-1">
+                <span class="text-slate-300">Integration Spine (20%)</span>
+                <span id="gd-spine-val" class="text-emerald-400 font-bold tabular-nums">5 / 20</span>
+              </div>
+              <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+                <div id="gd-spine-bar" class="h-full bg-emeraldGuard transition-all duration-300" style="width: 25%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-mono text-xs mb-1">
+                <span class="text-slate-300">Arbitrated Model Layer (10%)</span>
+                <span id="gd-model-val" class="text-amber-400 font-bold tabular-nums">3 / 10</span>
+              </div>
+              <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden">
+                <div id="gd-model-bar" class="h-full bg-amberGold transition-all duration-300" style="width: 30%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modeled Hidden Cost & Rework Exposure -->
+          <div class="p-4 rounded bg-slate-900 border border-slate-800">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-slate-400">Estimated Annual Hidden Cost &amp; Rework Exposure</span>
+              <span class="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-slate-800 text-slate-300">Modeled Estimate</span>
+            </div>
+            <div id="gd-exposure-amount" class="font-mono text-2xl sm:text-3xl font-bold text-white tabular-nums mt-1">$413,000 / yr</div>
+            <div id="gd-exposure-formula" class="font-mono text-[11px] text-slate-400 mt-1.5 leading-relaxed">
+              3 pods &times; 1.45&times; tier complexity &times; $95k governance-deficit factor
+            </div>
+          </div>
+
+          <!-- Top 3 Dynamic Risk Flags -->
+          <div class="space-y-2.5">
+            <div class="font-mono text-[11px] uppercase tracking-widest text-rose-400 font-bold">Top 3 Immediate Risk Flags</div>
+            <ul id="gd-risk-flags" class="space-y-2 text-xs text-slate-200">
+              <!-- Populated live by JS -->
+            </ul>
+          </div>
+
+          <!-- Live Dynamic Executive Brief -->
+          <div class="p-4 rounded bg-slate-900/70 border border-slate-800 space-y-1.5">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-cobalt font-bold">Computed Executive Brief</div>
+            <p id="gd-exec-brief" class="text-xs text-slate-300 leading-relaxed"></p>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="pt-2 space-y-2.5">
+            <button type="button" onclick="prefillTriageFromDiagnostic()" class="w-full py-3.5 px-4 rounded bg-cobalt hover:bg-cobalt-hover text-white font-mono text-xs font-semibold uppercase tracking-wider transition-colors shadow-lg shadow-cobalt/25 flex items-center justify-center gap-2 text-center">
+              <span>Pre-Fill 30-Min Scoping Call with My Diagnostic Results</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+            <button type="button" onclick="openExecutiveOnePager(true)" class="w-full py-2.5 px-4 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-mono text-[11px] uppercase tracking-wider transition-colors text-center">
+              Stamp Score onto 1-Page Executive Brief &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 03. 3-WEEK EXECUTION CADENCE, AUTHORITY & COMPLIANCE ==================== -->
+  <section id="audit-cadence" class="custom-scroll-clear py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 border-b border-slate-200 bg-white text-slate-900 w-full">
+    <div class="max-w-7xl 2xl:max-w-[1440px] mx-auto">
+      <div class="max-w-3xl mb-10 sm:mb-12">
+        <div class="font-mono text-xs text-cobalt font-semibold uppercase tracking-widest mb-3">03. 3-Week Execution Cadence</div>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-slate-950 font-normal leading-tight mb-4">
+          15 Business Days from Shadow Pilots to Audit Baseline
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+          Structured for active digital delivery organizations&mdash;requiring under 6 hours per week from up to three DXP pod leads while returning an executive-ready governance baseline.
+        </p>
+      </div>
+
+      <!-- Horizontal 3-Week Timeline -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 border border-slate-300 bg-[#F8FAFC] divide-y lg:divide-y-0 lg:divide-x divide-slate-300 mb-10 sm:mb-12">
+        <div class="p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-xs text-cobalt font-bold uppercase tracking-widest mb-2">Week 1 · Days 1&ndash;5</div>
+            <h3 class="font-serif text-2xl text-slate-950 mb-3">Discovery &amp; Shadow Inventory</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+              Delivery pod interviews, DXP/DAM/PIM connector audit, Personal/Process/Role agent registry.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-200 font-mono text-xs text-slate-800 space-y-1.5">
+            <div>&check; Personal / Process / Role Agent Registry</div>
+            <div>&check; DXP / DAM / PIM Connector Audit</div>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-xs text-cobalt font-bold uppercase tracking-widest mb-2">Week 2 · Days 6&ndash;10</div>
+            <h3 class="font-serif text-2xl text-slate-950 mb-3">AI FinOps &amp; Control Stress-Test</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+              Cost-per-outcome modeling, prompt-drift and review-bottleneck mapping, kill-switch &amp; perimeter audit.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-200 font-mono text-xs text-slate-800 space-y-1.5">
+            <div>&check; Cost-per-Outcome FinOps Model</div>
+            <div>&check; Kill-Switch &amp; Data Perimeter Audit</div>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 flex flex-col justify-between bg-white">
+          <div>
+            <div class="font-mono text-xs text-emerald-700 font-bold uppercase tracking-widest mb-2">Week 3 · Days 11&ndash;15</div>
+            <h3 class="font-serif text-2xl text-slate-950 mb-3">Executive Readout &amp; 90-Day Roadmap</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+              70/20/10 Gap Scorecard (70% Operating Moat, 20% Integration Spine, 10% Arbitrated Model Layer), CFO/CIO alignment brief, and 90-day transition sprint plan.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-200 font-mono text-xs text-slate-800 space-y-1.5">
+            <div>&check; 70/20/10 Gap Scorecard &amp; CFO/CIO Brief</div>
+            <div>&check; 90-Day Transition Sprint Plan</div>
+          </div>
         </div>
       </div>
 
+      <!-- Authority Bar (Principal Leadership Strip) -->
+      <div class="p-5 sm:p-6 border border-slate-300 bg-slate-950 text-slate-100 rounded-lg flex flex-col sm:flex-row sm:items-center gap-5 mb-5">
+        <img src="/assets/sean_rusinko_portrait.jpg" alt="Sean Rusinko, Managing Partner" class="w-16 h-16 rounded-lg object-cover border border-slate-700 shrink-0" />
+        <p class="text-sm text-slate-200 leading-relaxed">
+          <strong class="text-white">Led by Sean Rusinko, Managing Partner</strong> &mdash; 17+ years enterprise DXP transformation (Sitecore, AEM, Contentful, Optimizely), former Global Director of Sitecore Business Optimization Strategies (SBOS), $80M+ in Fortune 500 programs, and Gartner Magic Quadrant analyst relations lead.
+        </p>
+      </div>
+
+      <!-- Compliance & Gartner Alignment Footnote -->
+      <p class="font-mono text-[11px] text-slate-500 leading-relaxed border-t border-slate-200 pt-4">
+        Alignment note: This offer maps Continuum-DX's Phase 1 audit onto enterprise AI priorities published by Gartner on December 2, 2026. It is not a Gartner endorsement, and Gartner has not reviewed this offer.
+      </p>
     </div>
   </section>
 
@@ -532,11 +920,11 @@
     </div>
   </section>
 
-  <!-- ==================== 1. OPERATIONAL BOTTLENECKS ==================== -->
+  <!-- ==================== 04. OPERATIONAL BOTTLENECKS ==================== -->
   <section id="dilemma" class="custom-scroll-clear py-16 sm:py-20 md:py-24 xl:py-28 px-4 sm:px-6 lg:px-8 border-b border-slate-200 bg-[#F8FAFC] w-full">
     <div class="max-w-7xl 2xl:max-w-[1440px] mx-auto">
       <div class="max-w-3xl mb-10 sm:mb-16">
-        <div class="font-mono text-xs text-cobalt font-semibold uppercase tracking-widest mb-3">01 // Operational Bottlenecks</div>
+        <div class="font-mono text-xs text-cobalt font-semibold uppercase tracking-widest mb-3">04. Operational Bottlenecks</div>
         <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl xl:text-6xl text-slate-900 font-normal mb-5 sm:mb-6 leading-tight">
           Where Enterprise AI Delivery Stalls in Production
         </h2>
@@ -551,7 +939,7 @@
         <!-- Breakdown 1: Unversioned Prompt Sprawl -->
         <div class="bg-white border border-rose-200 rounded-xl p-6 sm:p-7 lg:p-8 relative shadow-sm">
           <div class="inline-block px-2.5 py-1 rounded bg-rose-50 border border-rose-200 font-mono text-[10px] text-rose-700 font-semibold uppercase tracking-wider mb-5 sm:mb-6">
-            Breakdown 01 // Governance Drift
+            Breakdown 01 · Governance Drift
           </div>
           <h3 class="text-xl font-bold text-slate-900 mb-3">Unversioned Prompt Sprawl</h3>
           <p class="text-sm text-slate-600 leading-relaxed mb-6">
@@ -563,7 +951,7 @@
         <!-- Breakdown 2: Legal & Compliance Review Bottlenecks -->
         <div class="bg-white border border-rose-200 rounded-xl p-6 sm:p-7 lg:p-8 relative shadow-sm">
           <div class="inline-block px-2.5 py-1 rounded bg-rose-50 border border-rose-200 font-mono text-[10px] text-rose-700 font-semibold uppercase tracking-wider mb-5 sm:mb-6">
-            Breakdown 02 // Approval Latency
+            Breakdown 02 · Approval Latency
           </div>
           <h3 class="text-xl font-bold text-slate-900 mb-3">Legal &amp; Compliance Review Bottlenecks</h3>
           <p class="text-sm text-slate-600 leading-relaxed mb-6">
@@ -575,7 +963,7 @@
         <!-- Breakdown 3: Disconnected SaaS Copilots -->
         <div class="bg-white border border-rose-200 rounded-xl p-6 sm:p-7 lg:p-8 relative shadow-sm md:col-span-2 lg:col-span-1">
           <div class="inline-block px-2.5 py-1 rounded bg-rose-50 border border-rose-200 font-mono text-[10px] text-rose-700 font-semibold uppercase tracking-wider mb-5 sm:mb-6">
-            Breakdown 03 // Context Isolation
+            Breakdown 03 · Context Isolation
           </div>
           <h3 class="text-xl font-bold text-slate-900 mb-3">Disconnected SaaS Copilots</h3>
           <p class="text-sm text-slate-600 leading-relaxed mb-6">
@@ -588,14 +976,14 @@
     </div>
   </section>
 
-  <!-- ==================== 2. HOW THE OVERLAY OPERATES ==================== -->
+  <!-- ==================== 05. HOW THE OVERLAY OPERATES ==================== -->
   <section id="space-between" class="custom-scroll-clear py-16 sm:py-20 md:py-24 px-4 sm:px-6 lg:px-8 border-b border-slate-800/80 bg-[#080A10] w-full">
     <div class="max-w-7xl 2xl:max-w-[1440px] mx-auto">
       
       <div class="grid lg:grid-cols-12 gap-8 sm:gap-12 items-center">
         
         <div class="lg:col-span-6">
-          <div class="font-mono text-xs text-cobalt uppercase tracking-widest mb-3">02 // How The Overlay Operates</div>
+          <div class="font-mono text-xs text-cobalt uppercase tracking-widest mb-3">05. How The Overlay Operates</div>
           <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-white font-normal mb-6">
             Embedded Between Steering Intent and Sprint Execution
           </h2>
@@ -637,8 +1025,8 @@
 
             <div class="p-4 rounded bg-cobalt/10 border-2 border-cobalt/60 relative">
               <div class="flex items-center justify-between mb-1">
-                <span class="text-cobalt font-bold uppercase tracking-widest text-[11px]">IN-FLIGHT PROJECT-OVERLAY (Continuum DX)</span>
-                <span class="w-2 h-2 rounded-full bg-cobalt animate-ping"></span>
+                <span class="text-cobalt font-bold uppercase tracking-widest text-[11px]">IN-FLIGHT PROJECT-OVERLAY (CONTINUUM-DX)</span>
+                <span class="w-2 h-2 rounded-full bg-cobalt"></span>
               </div>
               <p class="text-slate-200 font-sans text-xs leading-relaxed">
                 Sprint Acceptance Criteria · Versioned Instruction Controls · Human-in-the-Loop Publish Gates · AI DXMM™ Telemetry Readouts
@@ -740,7 +1128,7 @@
     </div>
   </section>
 
-    <!-- ==================== 3. PROPRIETARY IP: THE MODERN AI DXMM ==================== -->
+    <!-- ==================== 06. PROPRIETARY IP: THE MODERN AI DXMM ==================== -->
   <section id="methodology" class="custom-scroll-clear py-24 px-6 border-b border-slate-800/80 bg-[#131B2A] relative overflow-hidden">
     <!-- Ambient Technical Grid Pattern -->
     <div class="absolute inset-0 pointer-events-none opacity-40" style="background-size: 32px 32px; background-image: linear-gradient(to right, rgba(37,99,235,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(37,99,235,0.06) 1px, transparent 1px);"></div>
@@ -752,8 +1140,8 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
         <div class="max-w-3xl">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cobalt/10 border border-cobalt/30 text-cobalt font-mono text-xs uppercase tracking-widest mb-4">
-            <span class="w-2 h-2 rounded-full bg-cobalt animate-ping"></span>
-            <span>03 // Proprietary IP & Lineage</span>
+            <span class="w-2 h-2 rounded-full bg-cobalt"></span>
+            <span>06. Proprietary IP &amp; Lineage</span>
           </div>
           <h2 class="font-serif text-4xl sm:text-5xl text-white font-normal mb-4 leading-tight">
             The Modern AI DXMM™ Framework
@@ -984,7 +1372,7 @@
               </div>
               <button type="button" id="stage-mob-3" onclick="selectDxmmStage(3)" class="w-full text-left px-3.5 py-3 rounded-lg border-2 border-cobalt bg-cobalt/20 flex items-center justify-between gap-2 transition-all">
                 <div>
-                  <span class="font-mono text-[10px] text-cobalt font-bold block">STAGE 03 // CONTINUUM ENTRY POINT</span>
+                  <span class="font-mono text-[10px] text-cobalt font-bold block">STAGE 03 &mdash; CONTINUUM ENTRY POINT</span>
                   <span class="font-serif text-lg text-white font-semibold">Governed CoE</span>
                 </div>
                 <span class="font-mono text-[10px] text-cobalt font-bold shrink-0">65% Faster</span>
@@ -1283,13 +1671,13 @@
   </script>
 
 
-  <!-- ==================== 4. COMMERCIAL ADVISORY SCOPE (3 FIXED-SCOPE ENGAGEMENTS) ==================== -->
+  <!-- ==================== 07. COMMERCIAL ADVISORY SCOPE (3 FIXED-SCOPE ENGAGEMENTS) ==================== -->
   <section id="overlay-model" class="custom-scroll-clear py-16 sm:py-20 md:py-24 xl:py-28 px-4 sm:px-6 lg:px-8 border-b border-slate-800/80 bg-[#080A10] w-full">
     <div class="max-w-7xl 2xl:max-w-[1440px] mx-auto">
 
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 mb-10 sm:mb-14">
         <div class="max-w-3xl">
-          <div class="font-mono text-xs text-amberGold uppercase tracking-widest mb-3">04 // Commercial Advisory Scope</div>
+          <div class="font-mono text-xs text-amberGold uppercase tracking-widest mb-3">07. Commercial Advisory Scope</div>
           <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl xl:text-6xl text-white font-normal mb-4 sm:mb-5 leading-tight">
             Three Fixed-Scope Project-Overlay Engagements
           </h2>
@@ -1310,7 +1698,7 @@
         <div class="p-6 sm:p-7 lg:p-8 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-cobalt/60 transition-all flex flex-col justify-between shadow-xl">
           <div>
             <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="font-mono text-xs text-cobalt font-bold tracking-wider uppercase">Phase 1 // Fixed Scope</span>
+              <span class="font-mono text-xs text-cobalt font-bold tracking-wider uppercase">Phase 1 · Fixed Scope</span>
               <span class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-cobalt/10 border border-cobalt/30 text-cobalt">3 Weeks</span>
             </div>
             <h3 class="font-serif text-2xl text-white mb-2">3-Week AI DXMM™ Readiness Audit</h3>
@@ -1349,7 +1737,7 @@
         <div class="p-6 sm:p-7 lg:p-8 rounded-2xl bg-slate-900/80 border border-amberGold/40 hover:border-amberGold transition-all flex flex-col justify-between shadow-2xl relative">
           <div>
             <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="font-mono text-xs text-amberGold font-bold tracking-wider uppercase">Phase 2 // Core Overlay</span>
+              <span class="font-mono text-xs text-amberGold font-bold tracking-wider uppercase">Phase 2 · Core Overlay</span>
               <span class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-amberGold/10 border border-amberGold/30 text-amberGold">6–8 Weeks</span>
             </div>
             <h3 class="font-serif text-2xl text-white mb-2">In-Flight Project-Overlay CoE</h3>
@@ -1392,7 +1780,7 @@
         <div class="p-6 sm:p-7 lg:p-8 rounded-2xl bg-slate-900/60 border border-emeraldGuard/40 hover:border-emeraldGuard transition-all flex flex-col justify-between shadow-xl md:col-span-2 lg:col-span-1">
           <div>
             <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="font-mono text-xs text-emeraldGuard font-bold tracking-wider uppercase">Phase 3 // Edge Rollout</span>
+              <span class="font-mono text-xs text-emeraldGuard font-bold tracking-wider uppercase">Phase 3 · Edge Rollout</span>
               <span class="font-mono text-[11px] px-2.5 py-0.5 rounded bg-emeraldGuard/10 border border-emeraldGuard/30 text-emeraldGuard">8–12 Weeks</span>
             </div>
             <h3 class="font-serif text-2xl text-white mb-2">Composable AI Edge Gateway Rollout</h3>
@@ -1487,13 +1875,139 @@
     </div>
   </section>
 
-  <!-- ==================== 5. THE KEYNOTE MANIFESTO EXPERIENCE ==================== -->
+  <!-- ==================== 08. VERIFIED OUTCOMES — ARCHITECTURE IN ACTION ==================== -->
+  <section id="verified-outcomes" aria-labelledby="verified-outcomes-heading" class="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 border-b border-slate-800/80 bg-[#06080D] w-full">
+    <div class="max-w-7xl 2xl:max-w-[1440px] mx-auto">
+
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7 sm:mb-9 pb-4 border-b border-slate-800/80">
+        <div>
+          <h2 id="verified-outcomes-heading" class="font-mono text-xs sm:text-[13px] text-emeraldGuard uppercase tracking-widest font-bold">
+            08. Verified Outcomes &mdash; Architecture in Action
+          </h2>
+          <p class="font-serif text-2xl sm:text-3xl text-white font-normal mt-1.5 leading-tight">
+            Measured Delivery Across Active Enterprise Stacks
+          </p>
+        </div>
+        <div class="font-mono text-[11px] text-slate-400 uppercase tracking-wider shrink-0">
+          Outcome &rarr; 70/20/10 Intervention &rarr; Challenge
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 xl:gap-6 auto-rows-fr">
+
+        <!-- Outcome Card 1 -->
+        <article class="p-5 sm:p-6 rounded-xl bg-slate-900/65 border border-slate-800 border-t-2 border-t-cobalt/80 hover:border-cobalt/60 transition-all flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="font-mono text-[10px] sm:text-[11px] text-cobalt font-semibold uppercase tracking-wider leading-snug mb-3">
+              FINANCIAL SERVICES &bull; SITECORE XM CLOUD &amp; AZURE AI
+            </div>
+            <h3 class="font-serif text-2xl sm:text-[26px] text-white font-normal leading-snug tracking-tight mb-2.5">
+              65% Faster Compliance &amp; Review Cycle
+            </h3>
+            <p class="text-xs sm:text-[13px] text-slate-200 leading-relaxed mb-5">
+              Cut legal and brand sign-off from 11 business days to 36 hours across 400+ published experiences with zero compliance exceptions.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-800/80 space-y-3.5">
+            <div>
+              <div class="font-mono text-[10px] text-cobalt uppercase tracking-widest font-bold mb-1 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-cobalt shrink-0"></span>
+                <span>70/20/10 Intervention</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Versioned prompt registry with pre-publish policy gates (70% Moat), automated disclosure rules in Sitecore XM Cloud (20% Spine), and single-tenant Azure OpenAI with PII filtering (10% Layer).
+              </p>
+            </div>
+            <div class="pt-3 border-t border-slate-800/60">
+              <div class="font-mono text-[10px] text-slate-400 uppercase tracking-widest font-semibold mb-1">
+                Challenge
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Every AI-assisted draft queued behind manual line-by-line legal review, stalling campaign launches and creating shadow AI risk.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Outcome Card 2 -->
+        <article class="p-5 sm:p-6 rounded-xl bg-slate-900/65 border border-slate-800 border-t-2 border-t-amberGold/80 hover:border-amberGold/60 transition-all flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="font-mono text-[10px] sm:text-[11px] text-amberGold font-semibold uppercase tracking-wider leading-snug mb-3">
+              ENTERPRISE B2B COMMERCE &bull; OPTIMIZELY &amp; COMPOSABLE STACK
+            </div>
+            <h3 class="font-serif text-2xl sm:text-[26px] text-white font-normal leading-snug tracking-tight mb-2.5">
+              +22% Qualified Quote Conversion &amp; 3.5x Launch Velocity
+            </h3>
+            <p class="text-xs sm:text-[13px] text-slate-200 leading-relaxed mb-5">
+              Accelerated personalization and experimentation rollout speed 3.5x within 90 days across complex B2B catalogs.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-800/80 space-y-3.5">
+            <div>
+              <div class="font-mono text-[10px] text-amberGold uppercase tracking-widest font-bold mb-1 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-amberGold shrink-0"></span>
+                <span>70/20/10 Intervention</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Embedded AI CoE with HITL approval thresholds (70% Moat), live PIM/ERP context graph bindings for Optimizely experimentation (20% Spine), and governed variant generation (10% Layer).
+              </p>
+            </div>
+            <div class="pt-3 border-t border-slate-800/60">
+              <div class="font-mono text-[10px] text-slate-400 uppercase tracking-widest font-semibold mb-1">
+                Challenge
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Composable commerce replatforming stalled in team adoption as merchandisers lacked governed workflows for high-ticket SKU journeys.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Outcome Card 3 -->
+        <article class="p-5 sm:p-6 rounded-xl bg-slate-900/65 border border-slate-800 border-t-2 border-t-emeraldGuard/80 hover:border-emeraldGuard/60 transition-all flex flex-col justify-between shadow-xl md:col-span-2 lg:col-span-1">
+          <div>
+            <div class="font-mono text-[10px] sm:text-[11px] text-emeraldGuard font-semibold uppercase tracking-wider leading-snug mb-3">
+              MULTI-BRAND ENTERPRISE &bull; ADOBE AEM &amp; MULTI-LLM
+            </div>
+            <h3 class="font-serif text-2xl sm:text-[26px] text-white font-normal leading-snug tracking-tight mb-2.5">
+              100% Shadow AI Containment &amp; 38% Lower Model Spend
+            </h3>
+            <p class="text-xs sm:text-[13px] text-slate-200 leading-relaxed mb-5">
+              Eliminated unapproved consumer LLM usage across 8 brands while cutting redundant inference spend by 38%.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slate-800/80 space-y-3.5">
+            <div>
+              <div class="font-mono text-[10px] text-emeraldGuard uppercase tracking-widest font-bold mb-1 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emeraldGuard shrink-0"></span>
+                <span>70/20/10 Intervention</span>
+              </div>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Centralized brand governance playbook and prompt linting (70% Moat), AEM asset/fragment context retrieval (20% Spine), and an Edge Gateway routing between Claude and Azure OpenAI (10% Layer).
+              </p>
+            </div>
+            <div class="pt-3 border-t border-slate-800/60">
+              <div class="font-mono text-[10px] text-slate-400 uppercase tracking-widest font-semibold mb-1">
+                Challenge
+              </div>
+              <p class="text-xs text-slate-400 leading-relaxed">
+                Eight regional brand teams ran isolated agency pilots on consumer accounts, causing brand drift, duplicated spend, and data exposure.
+              </p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 09. THE KEYNOTE MANIFESTO EXPERIENCE ==================== -->
   <section id="keynote" class="custom-scroll-clear py-16 sm:py-20 md:py-24 xl:py-28 px-4 sm:px-6 lg:px-8 border-b border-slate-800/80 bg-[#050608] w-full">
     <div class="max-w-7xl 2xl:max-w-[1440px] mx-auto">
     
       <div class="max-w-3xl mb-10 sm:mb-12">
         <div class="font-mono text-xs text-amberGold uppercase tracking-widest mb-3">
-          05 // Executive Keynote Oration &middot; Master Cut
+          09. Executive Keynote Oration &middot; Master Cut
         </div>
         <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl xl:text-6xl text-white font-normal mb-4 text-balance leading-tight">
           The Space Between: Las Vegas Keynote
@@ -1745,12 +2259,12 @@
     </div>
   </section>
 
-  <!-- ==================== 6. TECHNOLOGY BEDROCK ==================== -->
+  <!-- ==================== 10. TECHNOLOGY BEDROCK ==================== -->
   <section id="platforms" class="custom-scroll-clear py-16 sm:py-20 md:py-24 xl:py-28 px-4 sm:px-6 lg:px-8 border-b border-slate-200 bg-[#F8FAFC] w-full overflow-x-clip">
     <div class="max-w-7xl 2xl:max-w-[1440px] mx-auto">
       
       <div class="max-w-3xl mb-10 sm:mb-14 lg:mb-16">
-        <div class="font-mono text-xs text-cobalt font-semibold uppercase tracking-widest mb-3">06 // Platform Anchors</div>
+        <div class="font-mono text-xs text-cobalt font-semibold uppercase tracking-widest mb-3">10. Platform Anchors</div>
         <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl xl:text-6xl text-slate-900 font-normal mb-5 sm:mb-6 leading-tight">
           Architected for Fortune 2000 Platforms
         </h2>
@@ -1850,7 +2364,7 @@
     </div>
   </section>
 
-  <!-- ==================== 7. LEADERSHIP PEDIGREE & FIELD PRACTICE ==================== -->
+  <!-- ==================== 11. LEADERSHIP PEDIGREE & FIELD PRACTICE ==================== -->
   <section id="leadership" class="custom-scroll-clear pt-16 pb-20 sm:pt-20 sm:pb-28 md:pt-28 md:pb-36 lg:pt-32 lg:pb-44 px-4 sm:px-6 lg:px-8 border-b border-slate-800/80 bg-[#0F1626] w-full">
     <div class="max-w-7xl 2xl:max-w-[1440px] mx-auto">
     
@@ -1858,7 +2372,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-10 xl:gap-14 items-center mb-14 sm:mb-20">
       
       <div class="lg:col-span-7 min-w-0">
-        <div class="font-mono text-xs text-cobalt uppercase tracking-widest mb-3">07 // Leadership & Pedigree</div>
+        <div class="font-mono text-xs text-cobalt uppercase tracking-widest mb-3">11. Leadership &amp; Pedigree</div>
         <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl xl:text-6xl text-white font-normal mb-5 sm:mb-6 leading-tight">
           High-Judgment Practitioner Leadership.
         </h2>
@@ -1869,15 +2383,15 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 font-mono text-xs text-slate-300 mb-6 sm:mb-8">
           <div class="p-3.5 sm:p-4 rounded-xl bg-slate-900/60 border border-slate-800">
             <div class="text-cobalt font-bold text-base sm:text-lg">6x MVP</div>
-            <div class="text-slate-400 mt-1 text-[11px] sm:text-xs">Sitecore Strategy & Ambassador Honoree</div>
+            <div class="text-slate-400 mt-1 text-[11px] sm:text-xs">Sitecore Strategy &amp; Ambassador Honoree</div>
           </div>
           <div class="p-3.5 sm:p-4 rounded-xl bg-slate-900/60 border border-slate-800">
             <div class="text-emeraldGuard font-bold text-base sm:text-lg">$80M+</div>
-            <div class="text-slate-400 mt-1 text-[11px] sm:text-xs">Enterprise Programs & Digital Solutions Delivered</div>
+            <div class="text-slate-400 mt-1 text-[11px] sm:text-xs">Enterprise Programs &amp; Digital Solutions Delivered</div>
           </div>
           <div class="p-3.5 sm:p-4 rounded-xl bg-slate-900/60 border border-slate-800">
             <div class="text-amberGold font-bold text-base sm:text-lg">Sitecore SBOS</div>
-            <div class="text-slate-400 mt-1 text-[11px] sm:text-xs">Former Global Leader in CXMM & Optimization</div>
+            <div class="text-slate-400 mt-1 text-[11px] sm:text-xs">Former Global Leader in CXMM &amp; Optimization</div>
           </div>
           <div class="p-3.5 sm:p-4 rounded-xl bg-slate-900/60 border border-slate-800">
             <div class="text-white font-bold text-base sm:text-lg">Gartner Validated</div>
@@ -1893,11 +2407,11 @@
       <!-- Founder Card with Executive Portrait -->
       <div class="lg:col-span-5 min-w-0 bg-slate-900/70 border border-slate-800 rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-2xl">
         <div class="flex items-center gap-4 mb-6">
-          <img src="/assets/sean_rusinko_portrait.jpg" alt="Sean Rusinko, Founder & Managing Director" class="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-2xl object-cover object-center border-2 border-slate-700/80 shadow-xl flex-shrink-0" />
+          <img src="/assets/sean_rusinko_portrait.jpg" alt="Sean Rusinko, Founder &amp; Managing Director" class="w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-2xl object-cover object-center border-2 border-slate-700/80 shadow-xl flex-shrink-0" />
           <div class="min-w-0">
             <div class="font-bold text-white text-base sm:text-lg">Sean Rusinko</div>
             <div class="font-mono text-[11px] sm:text-xs text-slate-400 uppercase tracking-wider">
-              Founder & Managing Director
+              Founder &amp; Managing Director
             </div>
             <div class="font-mono text-[11px] text-cobalt mt-0.5">Continuum DX Advisory</div>
           </div>
@@ -1908,7 +2422,7 @@
         <div class="border-t border-slate-800/80 pt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-slate-400">
           <span>Global Advisory Practice</span>
           <span class="text-emeraldGuard flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-emeraldGuard animate-pulse"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-emeraldGuard"></span>
             Active Field Deployments
           </span>
         </div>
@@ -1920,9 +2434,9 @@
     <div class="pt-12 sm:pt-16 border-t border-slate-800/80">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 sm:mb-10">
         <div>
-          <div class="font-mono text-xs text-cobalt uppercase tracking-widest mb-2">PRACTITIONER LINEAGE // FIELD WORK & WAR ROOMS</div>
+          <div class="font-mono text-xs text-cobalt uppercase tracking-widest mb-2">PRACTITIONER LINEAGE · FIELD WORK &amp; WAR ROOMS</div>
           <h3 class="font-serif text-2xl sm:text-3xl md:text-4xl text-white font-normal">
-            Keynotes, Stadium War Rooms & Global Operations
+            Keynotes, Stadium War Rooms &amp; Global Operations
           </h3>
         </div>
         <p class="text-slate-400 text-xs sm:text-sm font-mono max-w-md">
@@ -1933,8 +2447,8 @@
       <!-- Interactive Filter Pills -->
       <div class="flex flex-wrap items-center gap-2 mb-8" id="field-work-filters">
         <button type="button" data-filter="all" class="field-filter-btn px-3 sm:px-4 py-2 rounded-lg font-mono text-[11px] sm:text-xs tracking-wider uppercase bg-cobalt text-white border border-cobalt shadow-sm transition-all">All Engagements (11)</button>
-        <button type="button" data-filter="keynotes" class="field-filter-btn px-3 sm:px-4 py-2 rounded-lg font-mono text-[11px] sm:text-xs tracking-wider uppercase bg-slate-900/60 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-all">Keynotes & Stage (3)</button>
-        <button type="button" data-filter="warrooms" class="field-filter-btn px-3 sm:px-4 py-2 rounded-lg font-mono text-[11px] sm:text-xs tracking-wider uppercase bg-slate-900/60 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-all">War Rooms & Sprints (5)</button>
+        <button type="button" data-filter="keynotes" class="field-filter-btn px-3 sm:px-4 py-2 rounded-lg font-mono text-[11px] sm:text-xs tracking-wider uppercase bg-slate-900/60 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-all">Keynotes &amp; Stage (3)</button>
+        <button type="button" data-filter="warrooms" class="field-filter-btn px-3 sm:px-4 py-2 rounded-lg font-mono text-[11px] sm:text-xs tracking-wider uppercase bg-slate-900/60 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-all">War Rooms &amp; Sprints (5)</button>
         <button type="button" data-filter="operations" class="field-filter-btn px-3 sm:px-4 py-2 rounded-lg font-mono text-[11px] sm:text-xs tracking-wider uppercase bg-slate-900/60 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-all">Digital Operations (3)</button>
       </div>
 
@@ -1949,8 +2463,8 @@
           />
           <div class="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-slate-950/80 via-transparent to-transparent"></div>
           <div class="absolute top-3 left-3 sm:top-4 sm:left-4 px-2.5 sm:px-3 py-1 rounded bg-black/80 backdrop-blur-md border border-white/10 font-mono text-[10px] sm:text-xs text-cobalt uppercase tracking-widest flex items-center gap-2 max-w-[calc(100%-1.5rem)]">
-            <span class="w-2 h-2 rounded-full bg-emeraldGuard animate-pulse shrink-0"></span>
-            <span class="truncate">Executive Transformation Summit // NRF NXT</span>
+            <span class="w-2 h-2 rounded-full bg-emeraldGuard shrink-0"></span>
+            <span class="truncate">Executive Transformation Summit · NRF NXT</span>
           </div>
         </div>
         <div class="lg:col-span-5 p-5 sm:p-7 lg:p-8 flex flex-col justify-between">
@@ -1990,7 +2504,7 @@
             />
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
             <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/75 backdrop-blur-md border border-white/10 font-mono text-[10px] text-cobalt uppercase tracking-widest">
-              Keynote & Stage // Dubai
+              Keynote &amp; Stage &middot; Dubai
             </div>
           </div>
           <div class="p-6 flex flex-col flex-1">
@@ -2021,7 +2535,7 @@
             />
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
             <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/75 backdrop-blur-md border border-white/10 font-mono text-[10px] text-cobalt uppercase tracking-widest">
-              War Room Architecture // Lisbon
+              War Room Architecture &middot; Lisbon
             </div>
           </div>
           <div class="p-6 flex flex-col flex-1">
@@ -2052,7 +2566,7 @@
             />
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
             <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/75 backdrop-blur-md border border-white/10 font-mono text-[10px] text-cobalt uppercase tracking-widest">
-              Machine Learning // Chicago
+              Machine Learning &middot; Chicago
             </div>
           </div>
           <div class="p-6 flex flex-col flex-1">
@@ -2083,7 +2597,7 @@
             />
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
             <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/75 backdrop-blur-md border border-white/10 font-mono text-[10px] text-cobalt uppercase tracking-widest">
-              Digital Operations // UAE
+              Digital Operations &middot; UAE
             </div>
           </div>
           <div class="p-6 flex flex-col flex-1">
@@ -2114,7 +2628,7 @@
             />
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
             <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/75 backdrop-blur-md border border-white/10 font-mono text-[10px] text-cobalt uppercase tracking-widest">
-              70/20/10 Operating Model // Field
+              70/20/10 Operating Model &middot; Field
             </div>
           </div>
           <div class="p-6 flex flex-col flex-1">
@@ -2145,7 +2659,7 @@
             />
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
             <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/75 backdrop-blur-md border border-white/10 font-mono text-[10px] text-cobalt uppercase tracking-widest">
-              Technical Architecture // Chicago
+              Technical Architecture &middot; Chicago
             </div>
           </div>
           <div class="p-6 flex flex-col flex-1">
@@ -2176,7 +2690,7 @@
             />
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
             <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/75 backdrop-blur-md border border-white/10 font-mono text-[10px] text-cobalt uppercase tracking-widest">
-              Executive Forum // Austin
+              Executive Forum &middot; Austin
             </div>
           </div>
           <div class="p-6 flex flex-col flex-1">
@@ -2207,7 +2721,7 @@
             />
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
             <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/75 backdrop-blur-md border border-white/10 font-mono text-[10px] text-cobalt uppercase tracking-widest">
-              Agile Roadmap // War Room
+              Agile Roadmap &middot; War Room
             </div>
           </div>
           <div class="p-6 flex flex-col flex-1">
@@ -2238,7 +2752,7 @@
             />
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
             <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/75 backdrop-blur-md border border-white/10 font-mono text-[10px] text-cobalt uppercase tracking-widest">
-              Capability Transfer // Lisbon
+              Capability Transfer &middot; Lisbon
             </div>
           </div>
           <div class="p-6 flex flex-col flex-1">
@@ -2269,7 +2783,7 @@
             />
             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
             <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/75 backdrop-blur-md border border-white/10 font-mono text-[10px] text-cobalt uppercase tracking-widest">
-              Optimization Lab // Field
+              Optimization Lab &middot; Field
             </div>
           </div>
           <div class="p-6 flex flex-col flex-1">
@@ -2324,10 +2838,10 @@
     </div>
   </div>
 
-  <!-- ==================== 8. INTERACTIVE AI DXMM DIAGNOSTIC & EXECUTIVE INTAKE ==================== -->
+  <!-- ==================== 12. INTERACTIVE AI DXMM DIAGNOSTIC & EXECUTIVE INTAKE ==================== -->
   <section id="diagnostic-intake" class="custom-scroll-clear pt-16 pb-24 sm:pt-24 sm:pb-32 md:pt-28 md:pb-36 lg:pt-32 lg:pb-44 px-4 sm:px-6 lg:px-8 bg-[#F1F5F9] border-t border-slate-200 w-full">
     <div class="text-center mb-10 sm:mb-12 max-w-3xl mx-auto">
-      <div class="font-mono text-xs text-cobalt font-semibold uppercase tracking-widest mb-3">08 // Interactive AI DXMM™ Diagnostic</div>
+      <div class="font-mono text-xs text-cobalt font-semibold uppercase tracking-widest mb-3">12. Interactive AI DXMM™ Diagnostic</div>
       <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl xl:text-6xl text-slate-900 font-normal mb-4 leading-tight">
         Benchmark Your 70/20/10 Readiness Score
       </h2>
@@ -2354,7 +2868,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-5 border-b border-slate-100">
           <div>
             <div id="diag-pillar-badge" class="font-mono text-[11px] font-bold uppercase tracking-widest text-cobalt mb-1">
-              70% WEIGHT // 1. CURRENT COE &amp; OPERATING MODEL GOVERNANCE
+              70% WEIGHT · 1. CURRENT COE &amp; OPERATING MODEL GOVERNANCE
             </div>
             <div class="font-mono text-xs text-slate-500">
               Question <span id="intake-diag-step-num" class="text-slate-900 font-bold">1</span> of 5 &middot; 60-Second Executive Calibration
@@ -2540,7 +3054,7 @@
         </p>
         <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
           <a href="mailto:sean@continuum-dx.com?subject=Priority%20Executive%20Briefing%20Scheduling" class="inline-flex items-center gap-2 font-mono text-xs text-emeraldGuard px-4 py-2 rounded-lg bg-emeraldGuard/10 hover:bg-emeraldGuard/20 border border-emeraldGuard/30 transition-colors">
-            <span class="w-2 h-2 rounded-full bg-emeraldGuard animate-pulse"></span>
+            <span class="w-2 h-2 rounded-full bg-emeraldGuard"></span>
             <span>Priority Executive Desk: sean@continuum-dx.com</span>
           </a>
           <button type="button" onclick="openLegalModal('nda')" class="font-mono text-xs text-slate-300 hover:text-white px-4 py-2 rounded-lg bg-slate-950 border border-slate-700 transition-colors">
@@ -2862,7 +3376,7 @@
         <div class="space-y-4">
           <div class="flex items-center gap-2.5">
             <div class="w-8 h-8 rounded-md border border-cobalt/60 bg-cobalt/10 flex items-center justify-center font-mono text-xs text-cobalt font-semibold">C/DX</div>
-            <span class="font-mono text-sm tracking-wider font-bold text-white uppercase">Continuum DX</span>
+            <span class="font-mono text-sm tracking-[0.12em] font-bold text-white uppercase">CONTINUUM-DX</span>
           </div>
           <p class="text-xs text-slate-400 leading-relaxed">
             Embedded Project-Overlay Advisory integrating AI governance, brand QA, and multi-model routing inside active enterprise DXP programs.
@@ -2872,28 +3386,28 @@
           </p>
         </div>
 
-        <!-- Col 2: Navigation -->
+        <!-- Col 2: Phase 1 Audit & Navigation -->
         <div>
-          <div class="font-mono text-[11px] text-slate-400 uppercase tracking-widest font-bold mb-4">Architecture &amp; Scope</div>
+          <div class="font-mono text-[11px] text-slate-400 uppercase tracking-widest font-bold mb-4">Phase 1 Audit &amp; Scope</div>
           <ul class="space-y-2.5 font-mono text-xs text-slate-400">
-            <li><a href="#ecosystem" class="hover:text-white transition-colors">Ecosystem Stack</a></li>
-            <li><a href="#space-between" class="hover:text-white transition-colors">How The Overlay Operates</a></li>
-            <li><a href="#architecture-702010" class="hover:text-white transition-colors">70/20/10 Architecture</a></li>
-            <li><a href="#overlay-model" class="hover:text-white transition-colors">Commercial Advisory Scope</a></li>
-            <li><a href="#keynote" class="hover:text-white transition-colors">Keynote Manifesto (<span id="footer-keynote-duration" class="tabular-nums">2:07</span>)</a></li>
+            <li><a href="#gartner-priorities" class="hover:text-white transition-colors">01. Gartner Priority Mapping</a></li>
+            <li><a href="#gartner-diagnostic" class="hover:text-white transition-colors">02. Readiness Diagnostic</a></li>
+            <li><a href="#audit-cadence" class="hover:text-white transition-colors">03. 3-Week Execution Cadence</a></li>
+            <li><a href="#overlay-model" class="hover:text-white transition-colors">07. Commercial Advisory Scope</a></li>
+            <li><a href="#keynote" class="hover:text-white transition-colors">09. Keynote Manifesto (<span id="footer-keynote-duration" class="tabular-nums">2:07</span>)</a></li>
           </ul>
         </div>
 
-        <!-- Col 3: Practice & Proof -->
+        <!-- Col 3: Practice, Brief & Proof -->
         <div>
-          <div class="font-mono text-[11px] text-slate-400 uppercase tracking-widest font-bold mb-4">Proprietary IP &amp; Proof</div>
+          <div class="font-mono text-[11px] text-slate-400 uppercase tracking-widest font-bold mb-4">Executive Brief &amp; IP</div>
           <ul class="space-y-2.5 font-mono text-xs text-slate-400">
+            <li><button type="button" onclick="openExecutiveOnePager()" class="text-emeraldGuard hover:text-white transition-colors text-left font-semibold">View Printable 1-Page Executive Brief (For CIO / CFO Sharing)</button></li>
             <li><a href="#framework-ai-dxmm" onclick="openFrameworkDeepDive('dxmm'); return false;" class="hover:text-white transition-colors">AI DXMM™ Spec (#framework-ai-dxmm)</a></li>
             <li><a href="#framework-70-20-10" onclick="openFrameworkDeepDive('702010'); return false;" class="hover:text-white transition-colors">70/20/10 Model (#framework-70-20-10)</a></li>
             <li><a href="#framework-agentic-fabric" onclick="openFrameworkDeepDive('agentic'); return false;" class="hover:text-white transition-colors">Agentic Fabric (#framework-agentic-fabric)</a></li>
-            <li><a href="#platforms" class="hover:text-white transition-colors">Fortune 2000 Platform Anchors</a></li>
             <li><button type="button" onclick="openSampleArtifactModal('scorecard')" class="hover:text-amberGold transition-colors text-left">Inspect Sample Artifact</button></li>
-            <li><button type="button" onclick="openWhitePaperModal()" class="hover:text-emeraldGuard transition-colors text-left">2026 Executive White Paper</button></li>
+            <li><button type="button" onclick="openWhitePaperModal()" class="hover:text-white transition-colors text-left">2026 Executive White Paper</button></li>
           </ul>
         </div>
 
@@ -2901,9 +3415,10 @@
         <div>
           <div class="font-mono text-[11px] text-slate-400 uppercase tracking-widest font-bold mb-4">Legal &amp; Executive Routing</div>
           <ul class="space-y-2.5 font-mono text-xs text-slate-400">
+            <li><button type="button" onclick="openTriageModal()" class="text-cobalt hover:text-white transition-colors text-left font-semibold">Book 30-Min Scoping Triage</button></li>
             <li><button type="button" onclick="openLegalModal('privacy')" class="hover:text-white transition-colors text-left">Privacy Policy</button></li>
             <li><button type="button" onclick="openLegalModal('nda')" class="hover:text-white transition-colors text-left">Mutual NDA Terms</button></li>
-            <li><a href="#diagnostic-intake" class="hover:text-cobalt transition-colors">70/20/10 Executive Intake</a></li>
+            <li><a href="#diagnostic-intake" class="hover:text-cobalt transition-colors">12. 70/20/10 Executive Intake</a></li>
             <li class="pt-1">
               <a href="mailto:sean@continuum-dx.com" class="inline-flex items-center gap-2 text-emeraldGuard hover:text-white transition-colors">
                 <span class="w-1.5 h-1.5 rounded-full bg-emeraldGuard"></span>
@@ -2914,12 +3429,265 @@
         </div>
       </div>
 
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-slate-500">
+      <div class="pt-6 pb-4 border-b border-slate-800/60 font-mono text-[11px] text-slate-500 leading-relaxed">
+        Alignment note: This offer maps Continuum-DX's Phase 1 audit onto enterprise AI priorities published by Gartner on December 2, 2026. It is not a Gartner endorsement, and Gartner has not reviewed this offer.
+      </div>
+
+      <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-slate-500">
         <div>&copy; 2026 Continuum DX Advisory &middot; SMR Holdings LLC. All rights reserved.</div>
         <div>AI DXMM™ &middot; Strategic Project-Overlay Center of Excellence</div>
       </div>
     </div>
   </footer>
+
+  <!-- ==================== LOW-FRICTION 3-FIELD SCOPING TRIAGE MODAL ==================== -->
+  <div id="triage-booking-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="triage-modal-title">
+    <div class="relative w-full max-w-xl bg-white text-slate-900 border border-slate-300 rounded-xl shadow-2xl overflow-hidden my-auto">
+      <!-- Top Bar -->
+      <div class="px-6 py-5 border-b border-slate-200 bg-[#F8FAFC] flex items-start justify-between gap-4">
+        <div>
+          <div class="font-mono text-[11px] text-cobalt font-semibold uppercase tracking-widest mb-1">Phase 1 · 3-Week AI DXMM Audit ($45,000 Fixed Fee)</div>
+          <h3 id="triage-modal-title" class="font-serif text-2xl sm:text-3xl text-slate-950 font-normal">Book 30-Min Scoping &amp; Exposure Triage</h3>
+        </div>
+        <button type="button" onclick="closeTriageModal()" aria-label="Close Scoping Modal" class="w-9 h-9 rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 hover:text-slate-950 flex items-center justify-center font-mono text-base transition-colors shrink-0">&times;</button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-6 sm:p-7">
+        <!-- Form View (Max 3 User-Entered Fields + Collapsible Diagnostic Summary) -->
+        <form id="triage-booking-form" class="space-y-5">
+          <!-- Collapsible Diagnostic Summary Preview Box (Auto-Attached if User Ran Diagnostic) -->
+          <details id="triage-diag-preview" class="hidden rounded-lg border border-slate-300 bg-[#F8FAFC] overflow-hidden group">
+            <summary class="cursor-pointer select-none px-4 py-3 flex items-center justify-between gap-3 bg-slate-950 text-white font-mono text-xs">
+              <span class="flex items-center gap-2 min-w-0">
+                <span class="w-2 h-2 rounded-full bg-emeraldGuard shrink-0"></span>
+                <span id="triage-diag-summary-line" class="truncate font-semibold">Attached Diagnostic — Score: 30/100</span>
+              </span>
+              <span class="text-[10px] uppercase tracking-wider text-slate-300 shrink-0 group-open:hidden">Preview &darr;</span>
+              <span class="text-[10px] uppercase tracking-wider text-slate-300 shrink-0 hidden group-open:inline">Hide &uarr;</span>
+            </summary>
+            <div class="p-4 space-y-2.5 text-xs border-t border-slate-200">
+              <div class="grid grid-cols-2 gap-3 font-mono">
+                <div>
+                  <span class="text-[10px] uppercase text-slate-500 block">DXP Stack</span>
+                  <strong id="triage-prev-stack" class="text-slate-950">SitecoreAI / XM Cloud</strong>
+                </div>
+                <div>
+                  <span class="text-[10px] uppercase text-slate-500 block">Delivery Pods &amp; Score</span>
+                  <strong id="triage-prev-score" class="text-cobalt">3 Pods &middot; 30/100</strong>
+                </div>
+              </div>
+              <div class="pt-2 border-t border-slate-200">
+                <span class="font-mono text-[10px] uppercase text-rose-700 font-bold block mb-1">Attached Top 3 Risk Flags</span>
+                <ul id="triage-prev-risks" class="space-y-1 text-xs text-slate-700"></ul>
+              </div>
+            </div>
+          </details>
+
+          <!-- Field 1: Work Email -->
+          <div>
+            <label for="triage-email" class="block font-mono text-xs uppercase tracking-wider font-bold text-slate-900 mb-1.5">
+              1. Work Email *
+            </label>
+            <input id="triage-email" type="email" name="email" required placeholder="name@enterprise.com" class="w-full bg-slate-50 border border-slate-300 rounded px-3.5 py-3 text-sm text-slate-900 focus:outline-none focus:border-cobalt transition-colors">
+          </div>
+
+          <!-- Field 2: Role / Title -->
+          <div>
+            <label for="triage-role" class="block font-mono text-xs uppercase tracking-wider font-bold text-slate-900 mb-1.5">
+              2. Role / Title *
+            </label>
+            <input id="triage-role" type="text" name="role" required placeholder="e.g. VP Digital Experience / CIO / Director of Web" class="w-full bg-slate-50 border border-slate-300 rounded px-3.5 py-3 text-sm text-slate-900 focus:outline-none focus:border-cobalt transition-colors">
+          </div>
+
+          <!-- Field 3: Preferred Start Window -->
+          <div>
+            <label for="triage-window" class="block font-mono text-xs uppercase tracking-wider font-bold text-slate-900 mb-1.5">
+              3. Preferred Start Window *
+            </label>
+            <select id="triage-window" name="window" required class="w-full bg-slate-50 border border-slate-300 rounded px-3.5 py-3 text-sm font-medium text-slate-900 focus:outline-none focus:border-cobalt transition-colors">
+              <option value="Immediate">Immediate</option>
+              <option value="Next 30 Days">Next 30 Days</option>
+              <option value="Next Quarter">Next Quarter</option>
+            </select>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 px-5 bg-slate-950 hover:bg-cobalt text-white font-mono text-xs uppercase tracking-widest font-semibold rounded transition-colors shadow-sm">
+            Confirm 30-Min Scoping &amp; Exposure Triage &rarr;
+          </button>
+
+          <p class="font-mono text-[11px] text-slate-500 text-center">
+            Routed directly to Sean Rusinko (sean@continuum-dx.com) &middot; Mutual NDA prior to repository inspection.
+          </p>
+        </form>
+
+        <!-- Confirmation State ("What Happens Next" 3-Step Summary) -->
+        <div id="triage-confirmation" class="hidden space-y-5 py-2">
+          <div class="flex items-center gap-3 pb-4 border-b border-slate-200">
+            <div class="w-10 h-10 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 stroke-current fill-none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <div>
+              <h4 class="font-serif text-2xl text-slate-950 leading-tight">Scoping Triage Confirmed</h4>
+              <p id="triage-conf-meta" class="font-mono text-[11px] text-slate-600 mt-0.5"></p>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-lg bg-[#F8FAFC] border border-slate-300 space-y-3">
+            <div class="font-mono text-xs uppercase tracking-widest font-bold text-slate-950">What Happens Next</div>
+            <ol class="space-y-3 text-sm text-slate-800">
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded bg-slate-950 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">1</span>
+                <span><strong class="text-slate-950">30-min scoping &amp; exposure triage</strong> directly with Managing Partner Sean Rusinko to confirm stack access and pod leads.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded bg-slate-950 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">2</span>
+                <span><strong class="text-slate-950">Written $45,000 fixed-scope SOW within 48 hours</strong> detailing pod cap, deliverables, and Phase 2 credit terms.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded bg-cobalt text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">3</span>
+                <span><strong class="text-slate-950">Week 1 kickoff</strong> launching shadow agent inventory and DXP supply-chain baseline (&lt;6 hrs/wk from pod leads).</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <a id="triage-mailto-fallback" href="mailto:sean@continuum-dx.com" class="font-mono text-xs text-cobalt hover:underline">Open Direct Email Copy (sean@continuum-dx.com)</a>
+            <button type="button" onclick="closeTriageModal()" class="px-5 py-2.5 rounded bg-slate-950 hover:bg-cobalt text-white font-mono text-xs uppercase tracking-wider font-semibold transition-colors">
+              Done
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PRINTABLE 1-PAGE EXECUTIVE BRIEF MODAL ==================== -->
+  <div id="onepager-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm overflow-y-auto p-3 sm:p-6 md:p-8" role="dialog" aria-modal="true" aria-labelledby="onepager-title">
+    <div class="max-w-[8.5in] mx-auto space-y-4">
+      <!-- Non-Print Preview Controls -->
+      <div class="no-print flex flex-wrap items-center justify-between gap-3 bg-slate-900 text-white px-4 py-3 rounded-lg border border-slate-700 shadow-lg">
+        <div class="flex items-center gap-3">
+          <span class="font-mono text-xs uppercase tracking-wider text-slate-300">Single-Page US Letter Executive Brief</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="printExecutiveOnePager()" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-cobalt hover:bg-cobalt-hover text-white font-mono text-xs font-semibold uppercase tracking-wider transition-colors">
+            <span>Print / Save as PDF</span>
+          </button>
+          <button type="button" onclick="closeExecutiveOnePager()" class="px-3.5 py-2 rounded bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-mono text-xs uppercase tracking-wider transition-colors">
+            Close
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable US Letter Sheet (Zero Nav Chrome, High-Contrast Black/Slate Editorial Typography) -->
+      <article id="onepager-sheet" class="bg-white text-slate-950 border border-slate-300 shadow-2xl p-6 sm:p-8 md:p-10 space-y-5">
+        <!-- Sheet Masthead -->
+        <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b-2 border-slate-950">
+          <div>
+            <div class="font-mono text-[10px] tracking-[0.16em] uppercase text-cobalt font-bold mb-1">CONTINUUM-DX ADVISORY · EXECUTIVE ONE-PAGER</div>
+            <h2 id="onepager-title" class="font-serif text-2xl sm:text-3xl text-slate-950 leading-tight">Phase 1: 3-Week AI DXMM Readiness Audit</h2>
+          </div>
+          <div class="font-mono text-[11px] text-slate-700 sm:text-right">
+            <div class="font-bold text-slate-950">sean@continuum-dx.com</div>
+            <div>SMR Holdings LLC · Vendor-Neutral Overlay</div>
+          </div>
+        </header>
+
+        <!-- Dynamic Diagnostic Stamp Badge (Visible when User Completed Diagnostic) -->
+        <div id="onepager-diag-stamp" class="hidden px-4 py-2.5 rounded border border-cobalt bg-blue-50/70 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-slate-950">
+          <span id="onepager-stamp-text" class="font-bold text-cobalt">Prepared for SitecoreAI / XM Cloud &mdash; Readiness Score: 30/100</span>
+          <span id="onepager-stamp-sub" class="text-[11px] text-slate-700">3 Pods · Est. Exposure Modeled</span>
+        </div>
+
+        <!-- Thesis + $45k Commercial Fact Strip -->
+        <div class="space-y-3">
+          <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed">
+            <strong>Govern Your Agents. Surface Hidden Costs. Build the Control Layer Before You Scale.</strong> 35% of enterprises remain locked in AI pilot mode, and 60% face unforeseen agentic cost overruns. Get ownership, cost-per-outcome economics, and kill-switch governance baselines inside active DXP sprints in 15 business days.
+          </p>
+          <div class="grid grid-cols-3 border border-slate-300 divide-x divide-slate-300 bg-slate-50 text-xs">
+            <div class="p-3">
+              <div class="font-mono font-bold text-slate-950 text-sm">$45,000 Fixed Fee</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">Up to 3 pods &amp; 1 primary DXP stack</div>
+            </div>
+            <div class="p-3">
+              <div class="font-mono font-bold text-slate-950 text-sm">3 Weeks (15 Days)</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">&lt;6 hrs/week from DXP pod leads</div>
+            </div>
+            <div class="p-3">
+              <div class="font-mono font-bold text-slate-950 text-sm">VP / Director Budget</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">Discretionary funds; Phase 2 credit eligible</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gartner Dec 2 Mapping Table -->
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-widest font-bold text-slate-900 mb-2">Gartner Dec 2, 2026 Enterprise AI Priority Mapping</div>
+          <table class="w-full text-left border-collapse border border-slate-300 text-[11px] leading-snug">
+            <thead>
+              <tr class="bg-slate-950 text-white font-mono text-[10px] uppercase">
+                <th class="p-2.5 border-r border-slate-700 w-[28%]">Priority</th>
+                <th class="p-2.5 border-r border-slate-700 w-[38%]">What We Audit</th>
+                <th class="p-2.5 w-[34%]">Decision You Unlock</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="p-2.5 border-r border-slate-200 font-semibold text-slate-950">1. Govern AI Agents by Role</td>
+                <td class="p-2.5 border-r border-slate-200 text-slate-700">Inventory named &amp; shadow agents across Personal, Process, and Role tiers with RACI ownership.</td>
+                <td class="p-2.5 text-slate-700">Agent Role Governance Map &amp; approval boundaries.</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 border-r border-slate-200 font-semibold text-slate-950">2. Hidden Costs &amp; AI FinOps</td>
+                <td class="p-2.5 border-r border-slate-200 text-slate-700">Price tokens, DAM/PIM middleware, QA rework, and duplicate vendor seats per workflow.</td>
+                <td class="p-2.5 text-slate-700">CFO-ready Cost-per-Outcome model before scaling.</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 border-r border-slate-200 font-semibold text-slate-950">3. Machine-Speed Control Layer</td>
+                <td class="p-2.5 border-r border-slate-200 text-slate-700">Stress-test publish gates, identity kill switches, PII perimeters, token caps, and model routing.</td>
+                <td class="p-2.5 text-slate-700">Operational Day-1 Control Plane blueprint.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 3-Week Cadence & 70/20/10 Deliverables (2 Columns) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="border border-slate-300 p-3.5 bg-slate-50/70">
+            <div class="font-mono text-[10px] uppercase tracking-widest font-bold text-slate-900 mb-2">3-Week Execution Cadence</div>
+            <ul class="space-y-1.5 text-[11px] text-slate-700 leading-snug">
+              <li><strong class="text-slate-950">Week 1 — Discovery &amp; Shadow Inventory:</strong> Catalog 3 agent tiers across active DXP pods and trace content supply-chain latency.</li>
+              <li><strong class="text-slate-950">Week 2 — FinOps &amp; Control Stress-Test:</strong> Calculate Cost-per-Outcome exposure and test kill switches, token caps, and PII boundaries.</li>
+              <li><strong class="text-slate-950">Week 3 — Executive Readout &amp; Roadmap:</strong> Principal readout with 70/20/10 scorecard and 90-day implementation sequence.</li>
+            </ul>
+          </div>
+
+          <div class="border border-slate-300 p-3.5 bg-slate-50/70">
+            <div class="font-mono text-[10px] uppercase tracking-widest font-bold text-slate-900 mb-2">70/20/10 Audit Deliverables</div>
+            <ul class="space-y-1.5 text-[11px] text-slate-700 leading-snug">
+              <li><strong class="text-cobalt">70% Operating Moat:</strong> Agent Role Governance Map, prompt/policy schema, and human-in-the-loop QA signoff charter.</li>
+              <li><strong class="text-emerald-800">20% Integration Spine:</strong> DXP (Sitecore, AEM, Contentful, Optimizely, Salesforce), DAM, PIM &amp; CDP bottleneck telemetry.</li>
+              <li><strong class="text-amber-800">10% Arbitrated Model Layer:</strong> Private vs. frontier model routing spec, identity kill switches, and AI FinOps ledger.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Founder Authority Bar & Gartner Alignment Footnote -->
+        <div class="pt-3 border-t border-slate-300 space-y-2">
+          <div class="flex items-center gap-3 bg-slate-950 text-slate-100 p-3 rounded">
+            <img src="/assets/sean_rusinko_portrait.jpg" alt="Sean Rusinko" class="w-10 h-10 rounded object-cover border border-slate-700 shrink-0" />
+            <p class="text-[11px] leading-snug">
+              <strong class="text-white">Led by Sean Rusinko, Managing Partner</strong> &mdash; 17+ years enterprise DXP transformation (Sitecore, AEM, Contentful, Optimizely), former Global Director of Sitecore SBOS, $80M+ in Fortune 500 programs, and Gartner Magic Quadrant analyst relations lead.
+            </p>
+          </div>
+          <p class="font-mono text-[10px] text-slate-600 leading-snug">
+            Alignment note: This offer maps Continuum-DX's Phase 1 audit onto enterprise AI priorities published by Gartner on December 2, 2026. It is not a Gartner endorsement, and Gartner has not reviewed this offer.
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
 
   <!-- ==================== INTERACTION SCRIPT ==================== -->
   <script>
@@ -3449,37 +4217,423 @@
       });
     });
 
-    // Hero Ambient Video Pause/Play Toggle with Calibrated Luminance Sync
-    window.toggleHeroAmbient = function() {
-      const heroVid = document.getElementById('hero-ambient-video');
-      const heroDot = document.getElementById('hero-ambient-dot');
-      const heroLabel = document.getElementById('hero-ambient-label');
-      const heroBtn = document.getElementById('hero-ambient-toggle');
-      if (!heroVid) return;
-      if (heroVid.paused) {
-        heroVid.play().catch(() => {});
-        heroVid.classList.remove('opacity-20', 'grayscale-[35%]', 'brightness-75');
-        heroVid.classList.add('opacity-60', 'contrast-[1.12]', 'brightness-[1.15]', 'saturate-[1.15]');
-        if (heroDot) { heroDot.classList.add('bg-emeraldGuard'); heroDot.classList.remove('bg-slate-500'); }
-        if (heroLabel) heroLabel.textContent = 'Pause Ambient Film';
-        if (heroBtn) {
-          heroBtn.setAttribute('aria-pressed', 'false');
-          heroBtn.classList.remove('border-amberGold/40');
-          heroBtn.classList.add('border-slate-700/80');
-        }
+    // Smooth Jump to Readiness Diagnostic
+    window.scrollToReadinessDiagnostic = function() {
+      const diagEl = document.getElementById('gartner-diagnostic');
+      if (diagEl) diagEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    // Gartner Priority Mapping Filter
+    window.filterGartnerPriorities = function(key) {
+      document.querySelectorAll('.gp-filter-btn').forEach((btn) => {
+        const isMatch = btn.getAttribute('data-gp-filter') === key;
+        btn.className = isMatch
+          ? 'gp-filter-btn px-3.5 py-2 rounded font-mono text-xs font-semibold bg-slate-950 text-white border border-slate-950 transition-colors'
+          : 'gp-filter-btn px-3.5 py-2 rounded font-mono text-xs font-semibold bg-slate-50 text-slate-700 hover:text-slate-950 border border-slate-300 transition-colors';
+      });
+      document.querySelectorAll('.gp-row').forEach((row) => {
+        const show = key === 'all' || row.getAttribute('data-gp-row') === key;
+        row.classList.toggle('hidden', !show);
+      });
+    };
+
+    // AI DXMM & Gartner Readiness Diagnostic Engine
+    const gdState = {
+      hasRun: false,
+      stack: 'SitecoreAI / XM Cloud',
+      pods: 3,
+      tiers: ['Personal Agents', 'Process Agents'],
+      owner: 2,
+      finops: 1,
+      killswitch: 2,
+      perimeter: 2,
+      score: 30,
+      stageLabel: 'Stage 2: Fragmented Departmental Pilots',
+      moatScore: 21,
+      spineScore: 6,
+      modelScore: 3,
+      exposureAnnual: 432000,
+      exposureText: '$432,000 / yr',
+      exposureFormula: '3 pods \u00d7 1.45\u00d7 tier complexity \u00d7 $99k governance-deficit factor',
+      riskFlags: []
+    };
+
+    window.updateGartnerDiagnostic = function(markRun) {
+      const stackEl = document.getElementById('gd-dxp-stack');
+      const podEl = document.getElementById('gd-pod-count');
+      const personalEl = document.getElementById('gd-tier-personal');
+      const processEl = document.getElementById('gd-tier-process');
+      const roleEl = document.getElementById('gd-tier-role');
+      const ownerEl = document.getElementById('gd-ctrl-owner');
+      const finopsEl = document.getElementById('gd-ctrl-finops');
+      const killEl = document.getElementById('gd-ctrl-killswitch');
+      const perimEl = document.getElementById('gd-ctrl-perimeter');
+      if (!stackEl || !podEl) return;
+
+      if (markRun === true) gdState.hasRun = true;
+
+      const stack = stackEl.value || 'SitecoreAI / XM Cloud';
+      const pods = Math.max(1, Math.min(10, parseInt(podEl.value, 10) || 3));
+      const hasPersonal = !!(personalEl && personalEl.checked);
+      const hasProcess = !!(processEl && processEl.checked);
+      const hasRole = !!(roleEl && roleEl.checked);
+
+      const owner = parseInt(ownerEl ? ownerEl.value : '2', 10) || 2;
+      const finops = parseInt(finopsEl ? finopsEl.value : '1', 10) || 1;
+      const killswitch = parseInt(killEl ? killEl.value : '2', 10) || 2;
+      const perimeter = parseInt(perimEl ? perimEl.value : '2', 10) || 2;
+
+      const tiers = [];
+      if (hasPersonal) tiers.push('Personal Agents');
+      if (hasProcess) tiers.push('Process Agents');
+      if (hasRole) tiers.push('Role Agents');
+
+      const nOwner = (owner - 1) / 4;
+      const nFinops = (finops - 1) / 4;
+      const nKill = (killswitch - 1) / 4;
+      const nPerim = (perimeter - 1) / 4;
+
+      const podSpreadPenalty = Math.max(0, (pods - 3) * 0.015);
+      const roleUngovernedPenalty = hasRole && (owner < 3 || killswitch < 3) ? 0.09 : 0;
+      const stackComplexityPenalty = stack === 'Multi-DXP / Other' ? 0.04 : 0;
+
+      const moatRatio = Math.max(0.08, Math.min(1, 0.14 + 0.86 * (nOwner * 0.42 + nKill * 0.33 + nPerim * 0.25) - podSpreadPenalty - roleUngovernedPenalty));
+      const spineRatio = Math.max(0.10, Math.min(1, 0.14 + 0.86 * (nFinops * 0.45 + nPerim * 0.55) - stackComplexityPenalty - (hasProcess && owner < 2 ? 0.04 : 0)));
+      const modelRatio = Math.max(0.10, Math.min(1, 0.15 + 0.85 * (nKill * 0.50 + nFinops * 0.50)));
+
+      const moatScore = Math.round(70 * moatRatio);
+      const spineScore = Math.round(20 * spineRatio);
+      const modelScore = Math.round(10 * modelRatio);
+      const totalScore = Math.max(5, Math.min(100, moatScore + spineScore + modelScore));
+
+      let stageLabel = 'Stage 2: Fragmented Departmental Pilots';
+      let stageBadgeCls = 'inline-block mt-3 px-3 py-1 rounded bg-amber-500/15 border border-amber-400/40 font-mono text-xs font-semibold text-amber-300';
+      if (totalScore < 22) {
+        stageLabel = 'Stage 1: Shadow Pilot Sprawl';
+        stageBadgeCls = 'inline-block mt-3 px-3 py-1 rounded bg-rose-500/15 border border-rose-400/40 font-mono text-xs font-semibold text-rose-300';
+      } else if (totalScore < 42) {
+        stageLabel = 'Stage 2: Fragmented Departmental Pilots';
+        stageBadgeCls = 'inline-block mt-3 px-3 py-1 rounded bg-amber-500/15 border border-amber-400/40 font-mono text-xs font-semibold text-amber-300';
+      } else if (totalScore < 65) {
+        stageLabel = 'Stage 3: Governed DXP Supply Chain';
+        stageBadgeCls = 'inline-block mt-3 px-3 py-1 rounded bg-blue-500/15 border border-blue-400/40 font-mono text-xs font-semibold text-blue-300';
+      } else if (totalScore < 85) {
+        stageLabel = 'Stage 4: Federated Agentic Operations';
+        stageBadgeCls = 'inline-block mt-3 px-3 py-1 rounded bg-emerald-500/15 border border-emerald-400/40 font-mono text-xs font-semibold text-emerald-300';
       } else {
-        heroVid.pause();
-        heroVid.classList.remove('opacity-60', 'contrast-[1.12]', 'brightness-[1.15]', 'saturate-[1.15]');
-        heroVid.classList.add('opacity-20', 'grayscale-[35%]', 'brightness-75');
-        if (heroDot) { heroDot.classList.remove('bg-emeraldGuard'); heroDot.classList.add('bg-slate-500'); }
-        if (heroLabel) heroLabel.textContent = 'Play Ambient Film';
-        if (heroBtn) {
-          heroBtn.setAttribute('aria-pressed', 'true');
-          heroBtn.classList.remove('border-slate-700/80');
-          heroBtn.classList.add('border-amberGold/40');
+        stageLabel = 'Stage 5: Governed Autonomous Edge Mesh';
+        stageBadgeCls = 'inline-block mt-3 px-3 py-1 rounded bg-emerald-500/20 border border-emerald-400/50 font-mono text-xs font-semibold text-emerald-300';
+      }
+
+      // Transparent modeled cost & rework exposure formula
+      const tierComplexity = Number((
+        1.00 +
+        (hasPersonal ? 0.15 : 0) +
+        (hasProcess ? 0.30 : 0) +
+        (hasRole ? 0.55 : 0) +
+        (stack === 'Multi-DXP / Other' ? 0.20 : (stack === 'Adobe AEM' || stack === 'Salesforce' ? 0.10 : 0))
+      ).toFixed(2));
+      const deficitFactorK = Math.max(22, Math.round((100 - totalScore) * 1.42));
+      const exposureAnnual = Math.round(pods * tierComplexity * deficitFactorK) * 1000;
+      const exposureText = '$' + exposureAnnual.toLocaleString('en-US') + ' / yr';
+      const exposureFormula = `${pods} pod${pods > 1 ? 's' : ''} \u00d7 ${tierComplexity.toFixed(2)}\u00d7 tier complexity \u00d7 $${deficitFactorK}k governance-deficit factor`;
+
+      // Dynamic Top 3 Immediate Risk Flags
+      const candidates = [];
+      if (hasRole && (owner <= 3 || killswitch <= 3)) {
+        candidates.push({
+          priority: 100 - (owner + killswitch),
+          label: `Autonomous Role Agents Live Without ${killswitch <= 2 ? 'Kill Switches' : 'RACI Ownership'}`,
+          detail: 'Customer-facing or autonomous publishing agents can push unverified copy into live DXP surfaces without single-click revocation.'
+        });
+      }
+      if (finops <= 2) {
+        candidates.push({
+          priority: 95 - finops * 5,
+          label: 'Blind AI FinOps & Unattributed Token/Rework Spend',
+          detail: 'Cost-per-outcome tracking is missing across LLM seats, middleware connectors, and manual compliance QA rework loops.'
+        });
+      }
+      if (killswitch <= 2) {
+        candidates.push({
+          priority: 92 - killswitch * 5,
+          label: 'No Identity Kill Switches or Escalation Paths',
+          detail: 'Service accounts lack hard token caps and rapid revocation controls when agent prompts drift or loop.'
+        });
+      }
+      if (perimeter <= 2) {
+        candidates.push({
+          priority: 89 - perimeter * 5,
+          label: 'Porous PII Data Perimeters & Brand Safety Gates',
+          detail: 'No deterministic pre-publish firewall prevents customer data leakage or off-brand claims leaving ' + stack + '.'
+        });
+      }
+      if (owner <= 2) {
+        candidates.push({
+          priority: 86 - owner * 5,
+          label: 'Orphaned Agent Ownership Across Delivery Pods',
+          detail: 'Without named executive/pod owners per agent tier, incidents and prompt regressions stall between marketing and IT.'
+        });
+      }
+      if (pods >= 4 && (owner <= 3 || finops <= 3)) {
+        candidates.push({
+          priority: 80 + pods,
+          label: `Multi-Pod Sprawl (${pods} Active Pods Exceeding Audit Baseline)`,
+          detail: 'Decentralized pods multiply shadow prompt divergence and duplicate SaaS copilot spend across regions.'
+        });
+      }
+      if (hasProcess && perimeter <= 3) {
+        candidates.push({
+          priority: 74,
+          label: 'Ungated Workflow & Localization Process Agents',
+          detail: 'Automated content tagging, translation, and QA agents lack deterministic brand terminology locks before CMS staging.'
+        });
+      }
+      candidates.push(
+        {
+          priority: 50,
+          label: `${stack} Publishing Supply-Chain Bottleneck`,
+          detail: 'Disconnected AI drafts queue behind manual legal/brand sign-off rather than automated CI/CD preview gates.'
+        },
+        {
+          priority: 40,
+          label: 'Shadow Personal Copilot Leakage Risk',
+          detail: 'Individual writing/dev copilots bypass central prompt registries and approved DAM/PIM truth sources.'
+        },
+        {
+          priority: 30,
+          label: 'Single-Model Lock-In Without Sovereign Failover',
+          detail: 'Workflows tied directly to one foundation model provider lack cost arbitration and policy-gated fallback.'
+        }
+      );
+
+      candidates.sort((a, b) => b.priority - a.priority);
+      const top3 = [];
+      const seenLabels = new Set();
+      for (const c of candidates) {
+        if (!seenLabels.has(c.label)) {
+          seenLabels.add(c.label);
+          top3.push(c);
+          if (top3.length === 3) break;
         }
       }
+
+      gdState.stack = stack;
+      gdState.pods = pods;
+      gdState.tiers = tiers.length ? tiers : ['No Active Tiers Selected'];
+      gdState.owner = owner;
+      gdState.finops = finops;
+      gdState.killswitch = killswitch;
+      gdState.perimeter = perimeter;
+      gdState.score = totalScore;
+      gdState.stageLabel = stageLabel;
+      gdState.moatScore = moatScore;
+      gdState.spineScore = spineScore;
+      gdState.modelScore = modelScore;
+      gdState.exposureAnnual = exposureAnnual;
+      gdState.exposureText = exposureText;
+      gdState.exposureFormula = exposureFormula;
+      gdState.riskFlags = top3;
+
+      const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setText('gd-pod-badge', `${pods} Pod${pods > 1 ? 's' : ''}`);
+      setText('gd-val-owner', `${owner} / 5`);
+      setText('gd-val-finops', `${finops} / 5`);
+      setText('gd-val-killswitch', `${killswitch} / 5`);
+      setText('gd-val-perimeter', `${perimeter} / 5`);
+      setText('gd-score-stack-label', stack);
+      setText('gd-score-total', String(totalScore));
+      const stageEl = document.getElementById('gd-maturity-stage');
+      if (stageEl) {
+        stageEl.textContent = stageLabel;
+        stageEl.className = stageBadgeCls;
+      }
+      setText('gd-moat-val', `${moatScore} / 70`);
+      setText('gd-spine-val', `${spineScore} / 20`);
+      setText('gd-model-val', `${modelScore} / 10`);
+      const moatBar = document.getElementById('gd-moat-bar');
+      const spineBar = document.getElementById('gd-spine-bar');
+      const modelBar = document.getElementById('gd-model-bar');
+      if (moatBar) moatBar.style.width = `${Math.round((moatScore / 70) * 100)}%`;
+      if (spineBar) spineBar.style.width = `${Math.round((spineScore / 20) * 100)}%`;
+      if (modelBar) modelBar.style.width = `${Math.round((modelScore / 10) * 100)}%`;
+
+      setText('gd-exposure-amount', exposureText);
+      setText('gd-exposure-formula', exposureFormula);
+
+      const flagsEl = document.getElementById('gd-risk-flags');
+      if (flagsEl) {
+        flagsEl.innerHTML = top3.map((f, i) => `
+          <li class="p-2.5 rounded bg-slate-900/90 border border-rose-500/30 flex items-start gap-2.5">
+            <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold shrink-0">0${i + 1}</span>
+            <div>
+              <div class="font-semibold text-white leading-snug">${f.label}</div>
+              <div class="text-[11px] text-slate-400 leading-snug mt-0.5">${f.detail}</div>
+            </div>
+          </li>`).join('');
+      }
+
+      const briefText = `Your ${stack} environment across ${pods} delivery pod${pods > 1 ? 's' : ''} registers ${totalScore}/100 (${stageLabel}), carrying a modeled ${exposureText} rework and governance exposure. Phase 1 prioritizes closing "${top3[0].label}" across ${gdState.tiers.join(', ')} within 15 business days.`;
+      setText('gd-exec-brief', briefText);
     };
+
+    // Hydrate readiness diagnostic immediately on load (no placeholder "-- / 100")
+    window.updateGartnerDiagnostic(false);
+
+    // Low-Friction 3-Field Scoping Triage Modal
+    window.openTriageModal = function(attachDiag) {
+      const modal = document.getElementById('triage-booking-modal');
+      const form = document.getElementById('triage-booking-form');
+      const conf = document.getElementById('triage-confirmation');
+      const preview = document.getElementById('triage-diag-preview');
+      if (!modal) return;
+
+      if (attachDiag === true) gdState.hasRun = true;
+      if (form) form.classList.remove('hidden');
+      if (conf) conf.classList.add('hidden');
+
+      if (preview) {
+        if (gdState.hasRun) {
+          preview.classList.remove('hidden');
+          const sumLine = document.getElementById('triage-diag-summary-line');
+          const prevStack = document.getElementById('triage-prev-stack');
+          const prevScore = document.getElementById('triage-prev-score');
+          const prevRisks = document.getElementById('triage-prev-risks');
+          if (sumLine) sumLine.textContent = `Attached Diagnostic \u2014 ${gdState.stack} \u00b7 Score: ${gdState.score}/100`;
+          if (prevStack) prevStack.textContent = gdState.stack;
+          if (prevScore) prevScore.textContent = `${gdState.pods} Pods \u00b7 ${gdState.score}/100 (${gdState.exposureText})`;
+          if (prevRisks) {
+            prevRisks.innerHTML = gdState.riskFlags.map(r => `<li class="flex items-start gap-1.5"><span class="text-rose-600 font-bold">&bull;</span><span>${r.label}</span></li>`).join('');
+          }
+        } else {
+          preview.classList.add('hidden');
+        }
+      }
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeTriageModal = function() {
+      const modal = document.getElementById('triage-booking-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    };
+
+    window.prefillTriageFromDiagnostic = function() {
+      window.updateGartnerDiagnostic(true);
+      window.openTriageModal(true);
+    };
+
+    const triageBackdrop = document.getElementById('triage-booking-modal');
+    if (triageBackdrop) {
+      triageBackdrop.addEventListener('click', (e) => {
+        if (e.target === triageBackdrop) window.closeTriageModal();
+      });
+    }
+
+    const triageForm = document.getElementById('triage-booking-form');
+    if (triageForm) {
+      triageForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const emailVal = String(document.getElementById('triage-email')?.value || '').trim();
+        const roleVal = String(document.getElementById('triage-role')?.value || '').trim();
+        const windowVal = String(document.getElementById('triage-window')?.value || 'Immediate').trim();
+        const companyDomain = emailVal.includes('@') ? emailVal.split('@')[1] : 'Enterprise Lead';
+
+        const diagSummaryText = gdState.hasRun
+          ? `Diagnostic Attached | Stack: ${gdState.stack} | Pods: ${gdState.pods} | Readiness: ${gdState.score}/100 (${gdState.stageLabel}) | Modeled Exposure: ${gdState.exposureText} | Tiers: ${gdState.tiers.join(', ')} | Top 3 Risks: ${gdState.riskFlags.map(r => r.label).join('; ')}`
+          : 'Direct Scoping Request (Diagnostic not attached)';
+
+        const payload = {
+          name: roleVal || 'Executive Lead',
+          email: emailVal,
+          company: companyDomain,
+          platform: gdState.stack,
+          selectedOffering: 'Phase 1: 3-Week AI DXMM Readiness Audit ($45,000 Fixed Fee)',
+          timeline: windowVal,
+          notes: `Role/Title: ${roleVal}\nPreferred Start Window: ${windowVal}\n${diagSummaryText}`,
+          source: 'continuum-dx.com Phase 1 Audit 3-Field Scoping Modal'
+        };
+
+        const subject = encodeURIComponent(`Phase 1 AI DXMM Audit Scoping Triage: ${roleVal} (${windowVal})`);
+        const body = encodeURIComponent(
+          `Work Email: ${emailVal}\n` +
+          `Role / Title: ${roleVal}\n` +
+          `Preferred Start Window: ${windowVal}\n\n` +
+          `${diagSummaryText}\n\n` +
+          `[Submitted via continuum-dx.com Phase 1 Audit Scoping Triage]`
+        );
+        const mailtoUri = `mailto:sean@continuum-dx.com?cc=srusinko@gmail.com&subject=${subject}&body=${body}`;
+
+        try {
+          await fetch('/api/partner-inquiry', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+        } catch (_) {
+          // Graceful static fallback uses direct mailto link shown in confirmation state
+        }
+
+        const conf = document.getElementById('triage-confirmation');
+        const meta = document.getElementById('triage-conf-meta');
+        const mailtoLink = document.getElementById('triage-mailto-fallback');
+        if (meta) {
+          meta.textContent = `${roleVal} (${emailVal}) \u00b7 Start: ${windowVal}` + (gdState.hasRun ? ` \u00b7 ${gdState.stack} (${gdState.score}/100)` : '');
+        }
+        if (mailtoLink) mailtoLink.href = mailtoUri;
+        triageForm.classList.add('hidden');
+        if (conf) conf.classList.remove('hidden');
+      });
+    }
+
+    // Printable 1-Page Executive Brief View
+    window.openExecutiveOnePager = function(forceStamp) {
+      const modal = document.getElementById('onepager-modal');
+      const stamp = document.getElementById('onepager-diag-stamp');
+      const stampText = document.getElementById('onepager-stamp-text');
+      const stampSub = document.getElementById('onepager-stamp-sub');
+      if (!modal) return;
+
+      if (forceStamp === true) gdState.hasRun = true;
+      if (stamp) {
+        if (gdState.hasRun) {
+          stamp.classList.remove('hidden');
+          if (stampText) stampText.textContent = `Prepared for ${gdState.stack} \u2014 Readiness Score: ${gdState.score}/100`;
+          if (stampSub) stampSub.textContent = `${gdState.pods} Delivery Pod${gdState.pods > 1 ? 's' : ''} \u00b7 ${gdState.stageLabel} \u00b7 Est. Exposure: ${gdState.exposureText}`;
+        } else {
+          stamp.classList.add('hidden');
+        }
+      }
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeExecutiveOnePager = function() {
+      const modal = document.getElementById('onepager-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      document.body.classList.remove('printing-onepager');
+      document.body.style.overflow = '';
+    };
+
+    window.printExecutiveOnePager = function() {
+      document.body.classList.add('printing-onepager');
+      const cleanup = () => document.body.classList.remove('printing-onepager');
+      window.addEventListener('afterprint', cleanup, { once: true });
+      window.print();
+      setTimeout(cleanup, 1500);
+    };
+
+    const onepagerBackdrop = document.getElementById('onepager-modal');
+    if (onepagerBackdrop) {
+      onepagerBackdrop.addEventListener('click', (e) => {
+        if (e.target === onepagerBackdrop) window.closeExecutiveOnePager();
+      });
+    }
 
     // Prefill Intake from Platform Card, DXP Selector, or Advisory Module
     let selectedContextPlatform = '';
@@ -3561,7 +4715,7 @@
     const DXMM_DIAG_QUESTIONS = [
       {
         id: 'q1',
-        pillar: '70% WEIGHT // 1. CURRENT COE & OPERATING MODEL GOVERNANCE',
+        pillar: '70% WEIGHT \u00b7 1. CURRENT COE & OPERATING MODEL GOVERNANCE',
         question: 'Current CoE & Operating Model Governance: How are generative AI workflows currently governed across marketing, digital, and IT delivery pods?',
         options: [
           { score: 1, tag: 'Level 1', label: 'Ad-hoc shadow copilots — teams prompt public tools independently with zero CoE oversight.' },
@@ -3572,7 +4726,7 @@
       },
       {
         id: 'q2',
-        pillar: '70% WEIGHT // 2. SPRINT CADENCE & SHADOW AI CONTROLS',
+        pillar: '70% WEIGHT \u00b7 2. SPRINT CADENCE & SHADOW AI CONTROLS',
         question: 'Sprint Cadence & Shadow AI Controls: How consistently do active sprints enforce brand voice, compliance QA, and versioned instruction controls?',
         options: [
           { score: 1, tag: 'Level 1', label: 'Uncontrolled copy-paste workflows — brand drift, shadow AI usage, and compliance rework occur frequently.' },
@@ -3583,7 +4737,7 @@
       },
       {
         id: 'q3',
-        pillar: '20% WEIGHT // 3. COMPOSABLE DXP & CONTENT SUPPLY-CHAIN ARCHITECTURE',
+        pillar: '20% WEIGHT \u00b7 3. COMPOSABLE DXP & CONTENT SUPPLY-CHAIN ARCHITECTURE',
         question: 'Composable DXP & Content Supply-Chain Architecture: How tightly are AI workflows integrated into your CMS, DAM, and publishing supply chain?',
         options: [
           { score: 1, tag: 'Level 1', label: 'Disconnected — AI outputs live completely outside Sitecore, AEM, Contentful, or Salesforce.' },
@@ -3594,7 +4748,7 @@
       },
       {
         id: 'q4',
-        pillar: '20% WEIGHT // 4. CDP & SEMANTIC CONTEXT GROUNDING',
+        pillar: '20% WEIGHT \u00b7 4. CDP & SEMANTIC CONTEXT GROUNDING',
         question: 'CDP & Semantic Context Grounding: How cleanly are PIM, CRM, and real-time CDP truth graphs grounded into generative outputs?',
         options: [
           { score: 1, tag: 'Level 1', label: 'Zero grounding — models generate generic copy without verified product, taxonomy, or CDP context.' },
@@ -3605,7 +4759,7 @@
       },
       {
         id: 'q5',
-        pillar: '10% WEIGHT // 5. MULTI-MODEL ARBITRATION & POLICY GATES',
+        pillar: '10% WEIGHT \u00b7 5. MULTI-MODEL ARBITRATION & POLICY GATES',
         question: 'Multi-Model Arbitration & Policy Gates: How does your architecture handle sovereign PII redaction, model failover, and zero vendor lock-in?',
         options: [
           { score: 1, tag: 'Level 1', label: 'Single-vendor lock-in or unmonitored accounts exposing proprietary enterprise context.' },
@@ -4004,6 +5158,8 @@
           window.closeSampleArtifactModal();
           window.closeLegalModal();
           window.closeFrameworkDeepDive();
+          if (window.closeTriageModal) window.closeTriageModal();
+          if (window.closeExecutiveOnePager) window.closeExecutiveOnePager();
         }
       });
       document.querySelectorAll('.field-work-card').forEach(card => {
@@ -4145,8 +5301,8 @@
 
   <!-- Floating "Where You Are" Section Tracker Pill -->
   <div id="section-tracker-pill" class="fixed bottom-6 right-6 z-40 hidden md:flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-slate-900/95 border border-slate-700/80 backdrop-blur-md shadow-2xl text-xs font-mono text-slate-300 transition-all duration-300 opacity-0 pointer-events-none">
-    <span class="w-2 h-2 rounded-full bg-cobalt animate-pulse"></span>
-    <span id="section-tracker-text" class="text-white font-semibold tracking-wider">01 // THE REALITY CHECK</span>
+    <span class="w-2 h-2 rounded-full bg-cobalt"></span>
+    <span id="section-tracker-text" class="text-white font-semibold tracking-wider">01. GARTNER PRIORITY MAPPING</span>
   </div>
 
   <script>
@@ -4316,16 +5472,20 @@
       const mobileLinks = Array.from(document.querySelectorAll('#mobile-menu a.mobile-link[data-nav-target]'));
 
       const sections = [
-        { id: 'ecosystem', nav: 'ecosystem', label: 'ECOSYSTEM // DXP & FOUNDATION STACK' },
-        { id: 'dilemma', nav: 'ecosystem', label: '01 // OPERATIONAL BOTTLENECKS' },
-        { id: 'space-between', nav: 'space-between', label: '02 // HOW THE OVERLAY OPERATES' },
-        { id: 'architecture-702010', nav: 'architecture-702010', label: '70/20/10 ARCHITECTURE' },
-        { id: 'methodology', nav: 'architecture-702010', label: '03 // PROPRIETARY IP: AI DXMM™' },
-        { id: 'overlay-model', nav: 'overlay-model', label: '04 // ADVISORY SCOPE' },
-        { id: 'keynote', nav: 'overlay-model', label: '05 // KEYNOTE MANIFESTO' },
-        { id: 'platforms', nav: 'overlay-model', label: '06 // PLATFORM BEDROCK' },
-        { id: 'leadership', nav: 'overlay-model', label: '07 // PRACTITIONER LEADERSHIP' },
-        { id: 'diagnostic-intake', nav: 'overlay-model', label: '08 // EXECUTIVE INTAKE' }
+        { id: 'gartner-priorities', nav: 'gartner-priorities', label: '01. GARTNER PRIORITY MAPPING' },
+        { id: 'gartner-diagnostic', nav: 'gartner-diagnostic', label: '02. AI DXMM READINESS DIAGNOSTIC' },
+        { id: 'audit-cadence', nav: 'audit-cadence', label: '03. 3-WEEK EXECUTION CADENCE' },
+        { id: 'ecosystem', nav: 'audit-cadence', label: 'DXP & FOUNDATION STACK' },
+        { id: 'dilemma', nav: 'audit-cadence', label: '04. OPERATIONAL BOTTLENECKS' },
+        { id: 'space-between', nav: 'overlay-model', label: '05. HOW THE OVERLAY OPERATES' },
+        { id: 'architecture-702010', nav: 'overlay-model', label: '70/20/10 ARCHITECTURE' },
+        { id: 'methodology', nav: 'overlay-model', label: '06. PROPRIETARY IP: AI DXMM™' },
+        { id: 'overlay-model', nav: 'overlay-model', label: '07. ADVISORY SCOPE' },
+        { id: 'verified-outcomes', nav: 'overlay-model', label: '08. VERIFIED OUTCOMES' },
+        { id: 'keynote', nav: 'overlay-model', label: '09. KEYNOTE MANIFESTO' },
+        { id: 'platforms', nav: 'overlay-model', label: '10. PLATFORM BEDROCK' },
+        { id: 'leadership', nav: 'overlay-model', label: '11. PRACTITIONER LEADERSHIP' },
+        { id: 'diagnostic-intake', nav: 'overlay-model', label: '12. EXECUTIVE INTAKE' }
       ];
 
       let currentActiveSectionId = null;

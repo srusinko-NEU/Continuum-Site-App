@@ -233,7 +233,14 @@ app.post('/api/generate-video', async (req, res) => {
       });
     }
 
-    const ai = new GoogleGenAI();
+    const ai = new GoogleGenAI({
+      apiKey,
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build',
+        },
+      },
+    });
     console.log(`Triggering gemini-omni-1.1-flash for Scene ${sceneNumber}...`);
 
     const interaction = await ai.interactions.create({
