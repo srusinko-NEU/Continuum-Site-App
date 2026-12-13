@@ -1,6 +1,6 @@
-# Continuum-DX Phase 1 Audit — QA Handoff Dossier
+# Continuum DX Advisory — QA Handoff Dossier
 
-Generated: 2026-12-12T19:38:42.372Z
+Generated: 2026-12-13T00:36:30.694Z
 Shared App URL: https://ais-pre-d2gxd5ycv6eiwamu4xayfb-309353613922.us-east5.run.app
 Dev App URL: https://ais-dev-d2gxd5ycv6eiwamu4xayfb-309353613922.us-east5.run.app
 Live QA Dossier URL: /qa-dossier.md
@@ -9,48 +9,47 @@ Live QA Dossier URL: /qa-dossier.md
 
 ## 1. Automated Static & Functional Verification Results
 - **index.html === public/index.html byte-sync**: PASS
-- **Duplicate DOM IDs**: PASS (0 duplicates across 241 IDs)
-- **Inline Script Syntax Checks**: PASS (5 scripts clean)
+- **Duplicate DOM IDs**: PASS (0 duplicates across 167 IDs)
+- **Inline Script Syntax Checks**: PASS (2 scripts clean)
 - **Visible "-- / 100" Placeholders**: PASS (0 found)
 - **Animated Status Dots (animate-pulse/ping)**: PASS (0 found)
+- **Retired Bloat & Dev Controls Removed**: PASS (0 legacy modals or calibrator controls)
 - **Scoping Modal Field Cap (<= 3 user inputs)**: PASS (3 fields: Email, Role, Start Window)
-- **Sequential Sections (14 total)**: hero -> gartner-priorities -> gartner-diagnostic -> audit-cadence -> ecosystem -> dilemma -> space-between -> methodology -> overlay-model -> verified-outcomes -> keynote -> platforms -> leadership -> diagnostic-intake
+- **6-Section Conversion Funnel (6 sections)**: hero -> reality -> manifesto -> diagnostic -> offer -> scoping-closer
 
-### Diagnostic Engine & Conversion Simulation
+### Diagnostic, Drawer & Conversion Simulation
 - **Default Baseline**: Score `33/100` (Stage 2: Fragmented Departmental Pilots) | 70/20/10: `25 / 70`, `5 / 20`, `3 / 10` | Exposure: `$413,000 / yr`
 - **Worst-Case (Multi-DXP, 8 Pods, Role Agents ON, Controls=1)**: Score `10/100` (Stage 1: Shadow Pilot Sprawl) | Exposure: `$2,253,000 / yr`
 - **High-Maturity (Contentful, 4 Pods, Controls=4-5)**: Score `93/100` (Stage 5: Governed Autonomous Edge Mesh) | Exposure: `$176,000 / yr`
-- **Priority Filter (finops)**: PASS
+- **Slide-Over Architecture Spec Drawer + CTO/CMO + S-Curve Stage 05**: PASS
+- **Slide-Over Commercial Scope Drawer + Matrix Tab**: PASS
 - **Scoping Modal Diagnostic Auto-Attach**: PASS
 - **Printable 1-Page Executive Brief Dynamic Stamp**: PASS (Prepared for Contentful — Readiness Score: 93/100)
 - **Print Handler Trigger**: PASS
 
 ---
 
-## 2. Architecture & Feature Map to Verify
+## 2. Architecture & Feature Map (6-Section Funnel + 2 Proof Drawers)
 1. **Top Bar & Nav Spacing (768px–1440px & <768px)**:
    - `CONTINUUM-DX` brand wordmark has `flex-shrink-0 whitespace-nowrap` moat + `gap-x-8` spacing.
-   - 4 concise links (`Priorities`, `Diagnostic`, `Cadence`, `Scope`) + primary `Book Scoping Triage` CTA.
-2. **Hero Section (`#hero`)**:
-   - Eyebrow: `PHASE 1: 3-WEEK AI DXMM READINESS AUDIT`
-   - 3-column fact strip: `$45,000 Fixed Fee`, `3 Weeks`, `VP / Director DXP Budget`.
-   - Primary CTA (`Book 30-Min Scoping & Exposure Triage`), Secondary CTA (`Run 90-Second Readiness Diagnostic`), and `View Printable 1-Page Executive Brief (For CIO / CFO Sharing)`.
-3. **Section 01 — Gartner Dec 2 Priority Mapping (`#gartner-priorities`)**:
-   - Interactive filter tabs (`All 3 Priorities`, `1. Govern by Role`, `2. AI FinOps`, `3. Control Layer`) + 3-column matrix (`Priority | What We Audit | Decision You Unlock`).
-4. **Section 02 — AI DXMM & Gartner Readiness Diagnostic (`#gartner-diagnostic`)**:
-   - Inputs: Primary DXP Stack select, Pods slider (1–10), Gartner 3 Agent Tier checkboxes, 4 Control Maturity sliders (1–5).
-   - Live outputs: 0–100 Score + Maturity Stage 1–5 badge, 70/20/10 bars, Modeled Annual Exposure with formula breakdown, Top 3 dynamic Risk Flags, `Pre-Fill 30-Min Scoping Call with My Diagnostic Results`, and `Stamp Score onto 1-Page Executive Brief`.
-5. **Section 03 — 3-Week Execution Cadence + Authority + Alignment Note (`#audit-cadence`)**:
-   - Week 1–3 timeline, Sean Rusinko authority strip, and Gartner alignment note (also in `<footer>`).
-6. **Sections 04–12**:
-   - Sequential numbering across `#dilemma` (04), `#space-between` (05), `#methodology` S-Curve (06), `#overlay-model` (07), `#verified-outcomes` (08), `#keynote` 15-beat player (09), `#platforms` (10), `#leadership` Field Practice + lightbox (11), `#diagnostic-intake` (12).
-7. **Low-Friction Scoping Modal (`#triage-booking-modal`)**:
-   - Strictly 3 user fields (Work Email, Role/Title, Preferred Start Window).
-   - Collapsible `<details id="triage-diag-preview">` auto-attached if diagnostic ran.
-   - Confirmation view shows 3-step `What Happens Next` summary + `POST /api/partner-inquiry` + `mailto:sean@continuum-dx.com` fallback.
-8. **Printable 1-Page Executive Brief (`#onepager-modal`)**:
-   - Triggered from Hero, Mobile Menu, Footer, and Diagnostic CTA.
-   - Single US Letter print stylesheet (`@media print` `body.printing-onepager`), zero nav chrome, dynamic `Prepared for [DXP Stack] — Readiness Score: [XX]/100` stamp.
+   - 4 concise links (`The Reality`, `Manifesto`, `Readiness Diagnostic`, `3-Week Audit`) + `Book Scoping Triage` CTA.
+2. **Section 01 — Editorial Hero (`#hero`)**:
+   - Commercial hook headline, ambient cinema video w/ `Pause Motion` toggle & `prefers-reduced-motion`, primary `Take 90-Second Readiness Diagnostic`, secondary `Watch the 2-Min Manifesto`, and `View Printable 1-Page Executive Brief (For CIO / CFO Sharing)`.
+3. **Section 02 — The Executive Reality (`#reality`)**:
+   - Compact 4-stat Gartner December 2026 Benchmark Bar + 3-column Friction Strip (`Pilot Sprawl`, `Integration Silos`, `Margin Rework`) + 6-tile DXP & Foundation Stack trust strip.
+4. **Section 03 — Manifesto & Founder Lineage (`#manifesto`)**:
+   - Clean 2:07 *The Space Between* interactive Keynote stage (zero tap-calibrator dev controls) alongside Sean Rusinko founder credential badge (17 years enterprise delivery, Sitecore SBOS leadership).
+5. **Section 04 — Interactive 90-Second Readiness Diagnostic (`#diagnostic`)**:
+   - Live client-side scoring engine -> 0–100 score, Maturity Stage 1–5 badge, 70/20/10 bars, Modeled Annual Exposure formula, Top 3 dynamic Risk Flags, `Pre-Fill 30-Min Scoping Call with My Results`, `Generate Tailored 1-Page CIO/CFO Brief`, and trigger link for Architecture Proof Drawer.
+6. **Section 05 — Phase 1: 3-Week AI DXMM Readiness Audit (`#offer`)**:
+   - Commercial anchor (`$45,000 Fixed Fee · 3 Weeks · Up to 3 Delivery Pods`), compact 3-priority Gartner Audit matrix, 3-week cadence strip, and trigger link for Commercial Scope Drawer.
+7. **Section 06 — High-Trust Scoping Closer (`#scoping-closer`)**:
+   - Final `Book 30-Min Scoping & Exposure Triage` + `View Printable 1-Page Executive Brief` actions + Mutual NDA / direct-to-principal commitment.
+8. **Slide-Over Proof Drawers**:
+   - **Drawer 1 (`#arch-spec-drawer`)**: Tab A (70/20/10 CTO vs CMO switcher, Edge Control Plane SVG, JSON registry) & Tab B (5-Stage AI DXMM S-Curve + matrix table).
+   - **Drawer 2 (`#commercial-scope-drawer`)**: Tab A (Full 3-Phase Roadmap $45K–$240K + Verified Enterprise Outcomes) & Tab B (5-column Competitive Overlay Comparison Matrix).
+9. **Modals (`#triage-booking-modal`, `#onepager-modal`, `#legal-modal`)**:
+   - 3-field Scoping Modal w/ auto-attached diagnostic preview & 3-step confirmation; Printable US Letter 1-Page Executive Brief w/ dynamic readiness stamp.
 
 ---
 
@@ -74,6 +73,11 @@ Open Chrome DevTools Console on the live Shared App URL, paste and press Enter, 
   if (slider) { slider.value = '5'; slider.dispatchEvent(new Event('input')); }
   const scoreAfter = document.getElementById('gd-score-total')?.textContent;
   if (slider) { slider.value = '1'; slider.dispatchEvent(new Event('input')); }
+  window.openDrawer?.('arch', 'dxmm');
+  const archOpen = !document.getElementById('arch-spec-drawer')?.classList.contains('hidden');
+  window.openDrawer?.('commercial', 'phases');
+  const commOpen = !document.getElementById('commercial-scope-drawer')?.classList.contains('hidden');
+  window.closeDrawers?.(true);
   window.prefillTriageFromDiagnostic?.();
   const triageAttached = !document.getElementById('triage-diag-preview')?.classList.contains('hidden');
   window.closeTriageModal?.();
@@ -87,6 +91,9 @@ Open Chrome DevTools Console on the live Shared App URL, paste and press Enter, 
     brokenImagesCount: brokenImages.length,
     brokenImages,
     sectionCount: document.querySelectorAll('section[id]').length,
+    sections: [...document.querySelectorAll('section[id]')].map(s => s.id),
+    archOpen,
+    commOpen,
     triageFieldCount,
     scoreReactive: scoreBefore !== scoreAfter ? scoreBefore + ' -> ' + scoreAfter : 'UNCHANGED (' + scoreBefore + ')',
     triageAttached,
