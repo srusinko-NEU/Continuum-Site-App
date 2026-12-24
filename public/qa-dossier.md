@@ -1,6 +1,6 @@
 # Continuum DX Advisory — QA Handoff Dossier
 
-Generated: 2026-12-15T15:40:06.137Z
+Generated: 2026-12-24T16:38:55.350Z
 Shared App URL: https://ais-pre-d2gxd5ycv6eiwamu4xayfb-309353613922.us-east5.run.app
 Dev App URL: https://ais-dev-d2gxd5ycv6eiwamu4xayfb-309353613922.us-east5.run.app
 Live QA Dossier URL: /qa-dossier.md
@@ -9,7 +9,7 @@ Live QA Dossier URL: /qa-dossier.md
 
 ## 1. Automated Static & Functional Verification Results
 - **index.html === public/index.html byte-sync**: PASS
-- **Duplicate DOM IDs**: PASS (0 duplicates across 168 IDs)
+- **Duplicate DOM IDs**: PASS (0 duplicates across 171 IDs)
 - **Inline Script Syntax Checks**: PASS (2 scripts clean)
 - **Visible "-- / 100" Placeholders**: PASS (0 found)
 - **Animated Status Dots (animate-pulse/ping)**: PASS (0 found)
