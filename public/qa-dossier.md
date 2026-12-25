@@ -1,6 +1,6 @@
 # Continuum DX Advisory — QA Handoff Dossier
 
-Generated: 2026-12-24T18:17:08.585Z
+Generated: 2026-12-25T00:12:49.151Z
 Shared App URL: https://ais-pre-d2gxd5ycv6eiwamu4xayfb-309353613922.us-east5.run.app
 Dev App URL: https://ais-dev-d2gxd5ycv6eiwamu4xayfb-309353613922.us-east5.run.app
 Live QA Dossier URL: /qa-dossier.md
@@ -9,7 +9,7 @@ Live QA Dossier URL: /qa-dossier.md
 
 ## 1. Automated Static & Functional Verification Results
 - **index.html === public/index.html byte-sync**: PASS
-- **Duplicate DOM IDs**: PASS (0 duplicates across 171 IDs)
+- **Duplicate DOM IDs**: PASS (0 duplicates across 176 IDs)
 - **Inline Script Syntax Checks**: PASS (2 scripts clean)
 - **Visible "-- / 100" Placeholders**: PASS (0 found)
 - **Animated Status Dots (animate-pulse/ping)**: PASS (0 found)
@@ -18,9 +18,9 @@ Live QA Dossier URL: /qa-dossier.md
 - **6-Section Conversion Funnel (6 sections)**: hero -> reality -> manifesto -> diagnostic -> offer -> scoping-closer
 
 ### Diagnostic, Drawer & Conversion Simulation
-- **Default Baseline**: Score `33/100` (Stage 2: Fragmented Departmental Pilots) | 70/20/10: `25 / 70`, `5 / 20`, `3 / 10` | Exposure: `$413,000 / yr`
-- **Worst-Case (Multi-DXP, 8 Pods, Role Agents ON, Controls=1)**: Score `10/100` (Stage 1: Shadow Pilot Sprawl) | Exposure: `$2,253,000 / yr`
-- **High-Maturity (Contentful, 4 Pods, Controls=4-5)**: Score `93/100` (Stage 5: Governed Autonomous Edge Mesh) | Exposure: `$176,000 / yr`
+- **Default Baseline**: Score `33/100` (Stage 2: Fragmented Departmental Pilots) | 70/20/10: `25 / 70`, `5 / 20`, `3 / 10` | Exposure: `$350K – $475K / yr`
+- **Worst-Case (Multi-DXP, 8 Pods, Role Agents ON, Controls=1)**: Score `10/100` (Stage 1: Shadow Pilot Sprawl) | Exposure: `$1915K – $2590K / yr`
+- **High-Maturity (Contentful, 4 Pods, Controls=4-5)**: Score `93/100` (Stage 5: Governed Autonomous Edge Mesh) | Exposure: `$150K – $200K / yr`
 - **Slide-Over Architecture Spec Drawer + CTO/CMO + S-Curve Stage 05**: PASS
 - **Slide-Over Commercial Scope Drawer + Matrix Tab**: PASS
 - **Scoping Modal Diagnostic Auto-Attach**: PASS
