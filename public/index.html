@@ -716,8 +716,11 @@
           </div>
         </div>
 
-        <!-- Master Final Keynote Audio -->
-        <audio id="keynote-master-audio" preload="metadata" src="/assets/audio/CDX_Keynote_TwoStem_Master_48kHz_Stereo.wav"></audio>
+        <!-- Master Final Keynote Audio (Direct Native Output + Fast-Streaming 256k MP3 + WAV Fallback) -->
+        <audio id="keynote-master-audio" preload="auto" playsinline>
+          <source src="/assets/audio/CDX_Keynote_TwoStem_Master_48kHz_Stereo.mp3" type="audio/mpeg" />
+          <source src="/assets/audio/CDX_Keynote_TwoStem_Master_48kHz_Stereo.wav" type="audio/wav" />
+        </audio>
 
         <!-- Framed Editorial Motion Stage + Dedicated Lower-Third Caption Band (Zero Overlap) -->
         <div id="keynote-stage-frame" class="rounded-xl overflow-hidden border border-slate-800/80 bg-[#05070D] shadow-2xl mb-5 flex flex-col">
@@ -823,6 +826,13 @@
               <div class="text-slate-400 text-[10px]">The Close</div>
             </button>
           </div>
+          <div id="audio-playback-notice" role="status" aria-live="polite" class="hidden rounded-lg border border-amberGold/40 bg-amberGold/10 px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs font-mono text-amberGold">
+            <span id="audio-playback-notice-text" class="break-words"></span>
+            <div class="flex items-center gap-3 shrink-0">
+              <button type="button" onclick="retryKeynoteAudio()" class="px-2.5 py-1 rounded border border-amberGold/50 hover:bg-amberGold/20 text-white uppercase tracking-wider text-[10px] transition-colors">Retry Audio</button>
+              <a href="/assets/audio/CDX_Keynote_TwoStem_Master_48kHz_Stereo.mp3" target="_blank" rel="noopener" class="underline underline-offset-2 text-amberGold hover:text-white text-[10px] uppercase tracking-wider">Open MP3</a>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -875,10 +885,10 @@
 
             <div class="space-y-4 text-sm sm:text-[15px] text-slate-300 leading-relaxed max-w-[64ch]">
               <p>
-                With 17+ years leading enterprise DXP transformation across more than $80M in Fortune 500 programs, Sean brings rare vantage across both vendor strategy and live production delivery. Previously, he served as Global Director of Sitecore Business Optimization Strategies (SBOS) and led Gartner Magic Quadrant analyst relations, advising executive teams on platform modernization, category positioning, and measurable operating outcomes.
+                Over 17+ years leading enterprise digital experience transformation across more than $80M in Fortune 500 programs, Sean built his flagship track record as Global Director of Sitecore Business Optimization Strategies (SBOS)&mdash;helping global enterprises turn complex platform investments into measurable operating outcomes. Subsequent leadership and advisory chapters at Salsify and Progress broadened that vantage across product content, commerce experience, and enterprise software modernization, paired with hands-on Gartner Magic Quadrant analyst relations that strengthened category positioning and executive credibility.
               </p>
               <p>
-                Through Continuum DX Advisory, he works hands-on with CIO, CMO, and CFO leadership to bridge board-level strategy, governance, and production execution. Rather than standing up isolated innovation labs, he embeds agentic accountability, approval controls, and spend discipline directly inside active enterprise stacks so teams convert AI investment into governed publishing velocity.
+                Through Continuum DX Advisory, he works directly with CIO, CMO, and CFO teams to bridge board-level strategy, governance, and live production execution. Rather than standing up isolated innovation labs, he embeds agentic accountability, approval controls, and spend discipline directly inside active enterprise stacks so teams convert AI investment into governed publishing velocity.
               </p>
             </div>
 
@@ -2441,7 +2451,7 @@
           <div class="flex items-center gap-3 bg-slate-950 text-slate-100 p-3 rounded">
             <img src="/assets/sean_rusinko_headshot_dec2026.jpg" alt="Sean Rusinko" class="w-10 h-10 rounded-full object-cover object-center ring-1 ring-white/20 shrink-0" />
             <p class="text-[11px] leading-snug">
-              <strong class="text-white">Led by Sean Rusinko, Managing Partner</strong> &mdash; 17+ years enterprise DXP transformation (Sitecore, AEM, Contentful, Optimizely), former Global Director of Sitecore SBOS, $80M+ in Fortune 500 programs, and Gartner Magic Quadrant analyst relations lead.
+              <strong class="text-white">Led by Sean Rusinko, Managing Partner</strong> &mdash; 17+ years enterprise DXP transformation (Sitecore, AEM, Contentful, Optimizely), former Global Director of Sitecore SBOS across $80M+ in Fortune 500 programs, subsequent leadership and advisory chapters at Salsify and Progress, and Gartner Magic Quadrant analyst relations lead.
             </p>
           </div>
           <p class="font-mono text-[10px] text-slate-600 leading-snug">
@@ -3232,23 +3242,33 @@
       });
     }
 
-    function keynoteTick(nowPerf) {
+    function keynoteTick() {
       if (!isPlayingKeynote) return;
-      if (lastTickPerf === null) lastTickPerf = nowPerf;
-      const dt = (nowPerf - lastTickPerf) / 1000;
-      lastTickPerf = nowPerf;
-
-      let nextTime = currentKeynoteTime + dt;
-      if (masterAudio && !masterAudio.paused && !isNaN(masterAudio.currentTime)) {
-        nextTime = masterAudio.currentTime;
+      if (!masterAudio) {
+        stopPlaybackOnError('Audio element missing');
+        return;
       }
 
-      if (nextTime >= KEYNOTE_TOTAL_DURATION) {
+      if (masterAudio.error) {
+        handleAudioPlaybackFailure('Media error during playback', masterAudio.error);
+        return;
+      }
+
+      // Advance the 15-beat timeline strictly from real audio.currentTime when media is active.
+      // Never fake-advance silently when playback fails or is paused.
+      if (!masterAudio.paused && !masterAudio.ended && isFinite(masterAudio.currentTime)) {
+        const realTime = masterAudio.currentTime;
+        if (realTime >= KEYNOTE_TOTAL_DURATION) {
+          pauseKeynote();
+          syncUIForTime(KEYNOTE_TOTAL_DURATION);
+          return;
+        }
+        syncUIForTime(realTime);
+      } else if (masterAudio.ended) {
         pauseKeynote();
         syncUIForTime(KEYNOTE_TOTAL_DURATION);
         return;
       }
-      syncUIForTime(nextTime);
       rafKeynoteId = requestAnimationFrame(keynoteTick);
     }
 
@@ -3280,11 +3300,6 @@
       let targetIntensity = 0.9;
       let smoothEnergy = 0.14;
       let canvasRafId = null;
-
-      let audioCtx = null;
-      let analyser = null;
-      let freqData = null;
-      let audioSourceConnected = false;
 
       const particles = Array.from({ length: 28 }, (_, i) => ({
         x: ((i * 37) % 100) / 100,
@@ -3319,34 +3334,11 @@
         }
       }
 
-      function ensureAudioAnalyser() {
-        if (!masterAudio || audioSourceConnected) {
-          if (audioCtx && audioCtx.state === 'suspended') {
-            try { audioCtx.resume().catch(() => {}); } catch (_) {}
-          }
-          return;
-        }
-        try {
-          const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextCtor) return;
-          audioCtx = new AudioContextCtor();
-          analyser = audioCtx.createAnalyser();
-          analyser.fftSize = 128;
-          analyser.smoothingTimeConstant = 0.82;
-          const src = audioCtx.createMediaElementSource(masterAudio);
-          src.connect(analyser);
-          analyser.connect(audioCtx.destination);
-          freqData = new Uint8Array(analyser.frequencyBinCount);
-          audioSourceConnected = true;
-          if (audioCtx.state === 'suspended') {
-            audioCtx.resume().catch(() => {});
-          }
-        } catch (_) {
-          // Graceful fallback: keep pure audio playback and procedural harmonic canvas motion
-          analyser = null;
-          freqData = null;
-        }
-      }
+      // Intentionally do NOT call audioCtx.createMediaElementSource(masterAudio):
+      // hijacking the <audio> element into Web Audio silently mutes playback in
+      // Safari/iOS, embedded iframes, and cross-origin redirect environments.
+      // Canvas ambient motion uses a smooth beat-synced harmonic curve instead.
+      function ensureAudioAnalyser() {}
 
       function drawFrame(nowMs) {
         if (failed) return;
@@ -3357,23 +3349,10 @@
           }
           curIntensity += (targetIntensity - curIntensity) * 0.04;
 
-          let energy = isPlayingKeynote
-            ? 0.28 + Math.sin(t * 2.1) * 0.09 + Math.sin(t * 3.7) * 0.05
+          const playhead = (masterAudio && !isNaN(masterAudio.currentTime)) ? masterAudio.currentTime : currentKeynoteTime;
+          const energy = isPlayingKeynote
+            ? Math.min(1, 0.30 + Math.sin(t * 2.1 + playhead * 0.25) * 0.11 + Math.sin(t * 3.7) * 0.06)
             : 0.08 + Math.sin(t * 0.85) * 0.03;
-
-          if (isPlayingKeynote && analyser && freqData && audioCtx && audioCtx.state === 'running') {
-            try {
-              analyser.getByteFrequencyData(freqData);
-              let sum = 0;
-              const bins = Math.min(24, freqData.length);
-              for (let i = 1; i < bins; i++) sum += freqData[i];
-              const measured = sum / ((bins - 1) * 255);
-              if (measured > 0.01) energy = Math.min(1, 0.14 + measured * 1.45);
-            } catch (_) {
-              analyser = null;
-              freqData = null;
-            }
-          }
           smoothEnergy += (energy - smoothEnergy) * 0.08;
 
           ctx.clearRect(0, 0, width, height);
@@ -3519,44 +3498,158 @@
       if (!reduced && !pausedByControl) startLoop();
     })();
 
-    function playKeynote() {
-      if (currentKeynoteTime >= KEYNOTE_TOTAL_DURATION - 0.3) currentKeynoteTime = 0;
-      isPlayingKeynote = true;
-      lastTickPerf = null;
-      if (typeof window.__ensureKeynoteAudioAnalyser === 'function') {
-        window.__ensureKeynoteAudioAnalyser();
-      }
-      if (masterAudio) {
-        masterAudio.volume = 0.92;
-        if (masterAudio.readyState >= 1) {
-          if (Math.abs(masterAudio.currentTime - currentKeynoteTime) > 0.2) {
-            try { masterAudio.currentTime = currentKeynoteTime; } catch (_) {}
-          }
-          pendingSeekTime = null;
-        } else {
-          pendingSeekTime = currentKeynoteTime;
-        }
-        masterAudio.play().catch(() => {});
-      }
-      if (playIcon) playIcon.classList.add('hidden');
-      if (pauseIcon) pauseIcon.classList.remove('hidden');
-      if (overlayPlayIcon) overlayPlayIcon.classList.add('hidden');
-      if (overlayPauseIcon) overlayPauseIcon.classList.remove('hidden');
-      if (stageEl) stageEl.classList.add('is-playing');
-      if (eqContainer) { eqContainer.classList.remove('opacity-60'); eqContainer.classList.add('opacity-100'); }
-      rafKeynoteId = requestAnimationFrame(keynoteTick);
+    const audioNoticeEl = document.getElementById('audio-playback-notice');
+    const audioNoticeTextEl = document.getElementById('audio-playback-notice-text');
+    let audioPlayFailed = false;
+    let lastFailedSource = '';
+
+    function getAudioDiagnostics(errOverride) {
+      const errObj = (masterAudio && masterAudio.error) || null;
+      const errCode = errObj ? errObj.code : (errOverride && errOverride.name ? errOverride.name : 'none');
+      const errMsg = errObj && errObj.message ? errObj.message : (errOverride && errOverride.message ? errOverride.message : '');
+      const resolvedSrc = (masterAudio && (masterAudio.currentSrc || masterAudio.src)) || lastFailedSource || '/assets/audio/CDX_Keynote_TwoStem_Master_48kHz_Stereo.mp3';
+      return {
+        errorCode: errCode,
+        errorMessage: errMsg,
+        networkState: masterAudio ? masterAudio.networkState : -1,
+        readyState: masterAudio ? masterAudio.readyState : -1,
+        muted: masterAudio ? !!masterAudio.muted : true,
+        volume: masterAudio ? masterAudio.volume : 0,
+        paused: masterAudio ? !!masterAudio.paused : true,
+        src: resolvedSrc,
+        failedSource: lastFailedSource || ''
+      };
     }
 
+    function recordAudioDebug(diag) {
+      if (!masterAudio) return;
+      try {
+        masterAudio.setAttribute('data-audio-debug', JSON.stringify(diag));
+        masterAudio.dataset.errorCode = String(diag.errorCode);
+        masterAudio.dataset.networkState = String(diag.networkState);
+        masterAudio.dataset.readyState = String(diag.readyState);
+        masterAudio.dataset.resolvedSrc = String(diag.src);
+      } catch (_) {}
+    }
+
+    function setAudioNotice(msg, diag) {
+      if (diag) recordAudioDebug(diag);
+      if (!audioNoticeEl) return;
+      if (msg) {
+        if (audioNoticeTextEl) audioNoticeTextEl.textContent = msg;
+        else audioNoticeEl.textContent = msg;
+        audioNoticeEl.classList.remove('hidden');
+      } else {
+        if (audioNoticeTextEl) audioNoticeTextEl.textContent = '';
+        else audioNoticeEl.textContent = '';
+        audioNoticeEl.classList.add('hidden');
+      }
+    }
+
+    function setPlayButtonUI(playing) {
+      isPlayingKeynote = !!playing;
+      if (playing) {
+        if (playIcon) playIcon.classList.add('hidden');
+        if (pauseIcon) pauseIcon.classList.remove('hidden');
+        if (overlayPlayIcon) overlayPlayIcon.classList.add('hidden');
+        if (overlayPauseIcon) overlayPauseIcon.classList.remove('hidden');
+        if (stageEl) stageEl.classList.add('is-playing');
+        if (eqContainer) { eqContainer.classList.remove('opacity-60'); eqContainer.classList.add('opacity-100'); }
+      } else {
+        if (playIcon) playIcon.classList.remove('hidden');
+        if (pauseIcon) pauseIcon.classList.add('hidden');
+        if (overlayPlayIcon) overlayPlayIcon.classList.remove('hidden');
+        if (overlayPauseIcon) overlayPauseIcon.classList.add('hidden');
+        if (stageEl) stageEl.classList.remove('is-playing');
+        if (eqContainer) { eqContainer.classList.remove('opacity-100'); eqContainer.classList.add('opacity-60'); }
+      }
+    }
+
+    function handleAudioPlaybackFailure(contextLabel, err) {
+      audioPlayFailed = true;
+      if (rafKeynoteId) { cancelAnimationFrame(rafKeynoteId); rafKeynoteId = null; }
+      setPlayButtonUI(false);
+      const diag = getAudioDiagnostics(err);
+      recordAudioDebug(diag);
+      console.warn('[Continuum DX Audio]', contextLabel, diag, err || '');
+      const shortSrc = diag.src.replace(/^https?:\/\/[^/]+/, '');
+      setAudioNotice(
+        `Audio unavailable (${contextLabel}) — err: ${diag.errorCode}, net: ${diag.networkState}, ready: ${diag.readyState}, src: ${shortSrc}`,
+        diag
+      );
+    }
+
+    function stopPlaybackOnError(reason) {
+      handleAudioPlaybackFailure(reason, new Error(reason));
+    }
+
+    function playKeynote() {
+      if (currentKeynoteTime >= KEYNOTE_TOTAL_DURATION - 0.3) currentKeynoteTime = 0;
+      audioPlayFailed = false;
+      setAudioNotice('');
+      if (!masterAudio) {
+        stopPlaybackOnError('Audio element missing');
+        return;
+      }
+
+      // Guarantee unmuted, full-volume direct output before calling play()
+      try { masterAudio.removeAttribute('muted'); } catch (_) {}
+      masterAudio.muted = false;
+      masterAudio.volume = 1;
+
+      if (masterAudio.error || masterAudio.networkState === 3) {
+        try { masterAudio.load(); } catch (_) {}
+      }
+
+      if (masterAudio.readyState >= 1) {
+        if (Math.abs(masterAudio.currentTime - currentKeynoteTime) > 0.2) {
+          try { masterAudio.currentTime = currentKeynoteTime; } catch (_) {}
+        }
+        pendingSeekTime = null;
+      } else {
+        pendingSeekTime = currentKeynoteTime;
+      }
+
+      const preDiag = getAudioDiagnostics();
+      recordAudioDebug(preDiag);
+
+      setPlayButtonUI(true);
+      try {
+        const playPromise = masterAudio.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise
+            .then(() => {
+              audioPlayFailed = false;
+              setAudioNotice('', getAudioDiagnostics());
+              if (rafKeynoteId) cancelAnimationFrame(rafKeynoteId);
+              rafKeynoteId = requestAnimationFrame(keynoteTick);
+            })
+            .catch((err) => {
+              if (err && err.name === 'AbortError') return;
+              handleAudioPlaybackFailure(err && err.name ? err.name : 'play() rejected', err);
+            });
+        } else {
+          if (rafKeynoteId) cancelAnimationFrame(rafKeynoteId);
+          rafKeynoteId = requestAnimationFrame(keynoteTick);
+        }
+      } catch (err) {
+        handleAudioPlaybackFailure('play() threw', err);
+      }
+    }
+
+    window.retryKeynoteAudio = function() {
+      if (!masterAudio) return;
+      audioPlayFailed = false;
+      lastFailedSource = '';
+      setAudioNotice('');
+      try { masterAudio.load(); } catch (_) {}
+      playKeynote();
+    };
+
     function pauseKeynote() {
-      isPlayingKeynote = false;
-      if (rafKeynoteId) cancelAnimationFrame(rafKeynoteId);
+      if (rafKeynoteId) { cancelAnimationFrame(rafKeynoteId); rafKeynoteId = null; }
       if (masterAudio) masterAudio.pause();
-      if (playIcon) playIcon.classList.remove('hidden');
-      if (pauseIcon) pauseIcon.classList.add('hidden');
-      if (overlayPlayIcon) overlayPlayIcon.classList.remove('hidden');
-      if (overlayPauseIcon) overlayPauseIcon.classList.add('hidden');
-      if (stageEl) stageEl.classList.remove('is-playing');
-      if (eqContainer) { eqContainer.classList.remove('opacity-100'); eqContainer.classList.add('opacity-60'); }
+      setPlayButtonUI(false);
     }
 
     function togglePlay() {
@@ -3567,6 +3660,9 @@
     window.jumpToTime = function(seconds) {
       const clamped = Math.max(0, Math.min(KEYNOTE_TOTAL_DURATION - 0.1, seconds));
       if (masterAudio) {
+        try { masterAudio.removeAttribute('muted'); } catch (_) {}
+        masterAudio.muted = false;
+        masterAudio.volume = 1;
         if (masterAudio.readyState >= 1) {
           try { masterAudio.currentTime = clamped; } catch (_) {}
           pendingSeekTime = null;
@@ -3594,15 +3690,49 @@
         try { masterAudio.currentTime = pendingSeekTime; } catch (_) {}
         pendingSeekTime = null;
       }
+      recordAudioDebug(getAudioDiagnostics());
     }
 
     if (masterAudio) {
       masterAudio.onloadedmetadata = handleAudioMetadataLoaded;
       masterAudio.addEventListener('durationchange', handleAudioMetadataLoaded);
+      masterAudio.addEventListener('canplay', () => {
+        audioPlayFailed = false;
+        setAudioNotice('', getAudioDiagnostics());
+      });
+      masterAudio.addEventListener('playing', () => {
+        audioPlayFailed = false;
+        setAudioNotice('', getAudioDiagnostics());
+        setPlayButtonUI(true);
+        if (rafKeynoteId) cancelAnimationFrame(rafKeynoteId);
+        rafKeynoteId = requestAnimationFrame(keynoteTick);
+      });
+      masterAudio.addEventListener('pause', () => {
+        if (!masterAudio.ended && isPlayingKeynote && !audioPlayFailed) {
+          if (rafKeynoteId) { cancelAnimationFrame(rafKeynoteId); rafKeynoteId = null; }
+          setPlayButtonUI(false);
+        }
+        recordAudioDebug(getAudioDiagnostics());
+      });
+      masterAudio.addEventListener('stalled', () => {
+        recordAudioDebug(getAudioDiagnostics());
+      });
+      masterAudio.addEventListener('error', () => {
+        handleAudioPlaybackFailure('MediaError', masterAudio.error);
+      });
+      masterAudio.querySelectorAll('source').forEach((sourceEl) => {
+        sourceEl.addEventListener('error', () => {
+          lastFailedSource = sourceEl.getAttribute('src') || '';
+          const diag = getAudioDiagnostics({ name: 'SourceError', message: 'Failed source: ' + lastFailedSource });
+          recordAudioDebug(diag);
+          console.warn('[Continuum DX Audio] <source> failed:', lastFailedSource, diag);
+        });
+      });
       masterAudio.addEventListener('ended', () => {
         pauseKeynote();
         syncUIForTime(KEYNOTE_TOTAL_DURATION);
       });
+      recordAudioDebug(getAudioDiagnostics());
       if (masterAudio.readyState >= 1) handleAudioMetadataLoaded();
     }
 

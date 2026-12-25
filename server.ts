@@ -13,7 +13,26 @@ const app = express();
 app.use(express.json({ limit: '50mb' }));
 
 // Static asset delivery for generated commercial videos, images, and audio
-app.use('/assets', express.static(path.join(__dirname, 'public/assets')));
+const assetStaticOptions = {
+  acceptRanges: true,
+  setHeaders: (res: express.Response, filePath: string) => {
+    if (filePath.endsWith('.mp3')) {
+      res.setHeader('Content-Type', 'audio/mpeg');
+      res.setHeader('Accept-Ranges', 'bytes');
+    } else if (filePath.endsWith('.wav')) {
+      res.setHeader('Content-Type', 'audio/wav');
+      res.setHeader('Accept-Ranges', 'bytes');
+    }
+  }
+};
+if (isProd) {
+  app.use('/assets', express.static(path.join(__dirname, 'dist/assets'), assetStaticOptions));
+}
+app.use('/assets', express.static(path.join(__dirname, 'public/assets'), assetStaticOptions));
+// Never rewrite missing /assets/* requests to index.html
+app.use('/assets', (_req, res) => {
+  res.status(404).type('text/plain').send('Asset not found');
+});
 app.get('/the_space_between_score.mp3', (_req, res) => res.redirect('/assets/audio/the_space_between_score.mp3'));
 
 // Commercial Film Storyboard & Metadata
