@@ -1,6 +1,6 @@
 # Continuum DX Advisory — QA Handoff Dossier
 
-Generated: 2026-12-25T01:09:19.945Z
+Generated: 2026-12-26T20:30:22.729Z
 Shared App URL: https://ais-pre-d2gxd5ycv6eiwamu4xayfb-309353613922.us-east5.run.app
 Dev App URL: https://ais-dev-d2gxd5ycv6eiwamu4xayfb-309353613922.us-east5.run.app
 Live QA Dossier URL: /qa-dossier.md
