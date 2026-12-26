@@ -519,6 +519,7 @@
     <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 sm:px-6 py-5 space-y-3.5 max-h-[calc(100vh-4rem)] overflow-y-auto shadow-lg">
       <a href="#reality" data-nav-target="reality" class="mobile-link block py-1.5 text-sm font-medium text-slate-700 hover:text-slate-950 transition-all">02. The Reality</a>
       <a href="#manifesto" data-nav-target="manifesto" class="mobile-link block py-1.5 text-sm font-medium text-slate-700 hover:text-slate-950 transition-all">03. Manifesto</a>
+      <a href="#expertise" data-nav-target="manifesto" class="mobile-link block py-1 pl-4 text-xs font-mono text-slate-500 hover:text-slate-950 transition-all">&rdsh; Expertise &amp; Track Record</a>
       <a href="#diagnostic" data-nav-target="diagnostic" class="mobile-link block py-1.5 text-sm font-medium text-slate-700 hover:text-slate-950 transition-all">04. Readiness Diagnostic</a>
       <a href="#offer" data-nav-target="offer" class="mobile-link block py-1.5 text-sm font-medium text-slate-700 hover:text-slate-950 transition-all">05. 3-Week Audit</a>
       <div class="pt-4 mt-2 border-t border-slate-200 space-y-2.5">
@@ -861,7 +862,7 @@
       </details>
 
       <!-- Executive Expertise & Track Record -->
-      <div class="rounded-2xl border border-slate-800/90 bg-slate-900/55 overflow-hidden shadow-2xl">
+      <div id="expertise" class="custom-scroll-clear rounded-2xl border border-slate-800/90 bg-slate-900/55 overflow-hidden shadow-2xl">
         <!-- Asymmetric Editorial Bio Row -->
         <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           <div class="lg:col-span-5 p-5 sm:p-6 lg:p-7 flex">
@@ -1519,7 +1520,7 @@
         Get Your Baseline Before You Scale.
       </h2>
       <p class="text-slate-300 text-sm sm:text-base lg:text-lg max-w-2xl mx-auto leading-relaxed mb-9">
-        In 30 minutes directly with Managing Partner Sean Rusinko, we triage your active pods, confirm DXP scope, and deliver a written <span data-term="feeLower">$45,000 fixed-fee</span> SOW within 48 hours&mdash;under mutual NDA from Day 1.
+        In 30 minutes directly with <a href="#expertise" class="text-white underline decoration-white/30 underline-offset-4 hover:decoration-cobalt hover:text-blue-300 transition-colors">Managing Partner Sean Rusinko</a>, we triage your active pods, confirm DXP scope, and deliver a written <span data-term="feeLower">$45,000 fixed-fee</span> SOW within 48 hours&mdash;under mutual NDA from Day 1.
       </p>
 
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 mb-8">
@@ -1567,6 +1568,7 @@
             <li><a href="#hero" class="hover:text-white transition-colors">01. Overview</a></li>
             <li><a href="#reality" class="hover:text-white transition-colors">02. The Executive Reality</a></li>
             <li><a href="#manifesto" class="hover:text-white transition-colors">03. Keynote Manifesto (2:07)</a></li>
+            <li class="pl-4"><a href="#expertise" class="text-slate-500 hover:text-white transition-colors">&rdsh; Expertise &amp; Track Record</a></li>
             <li><a href="#diagnostic" class="hover:text-white transition-colors">04. 90-Second Readiness Diagnostic</a></li>
             <li><a href="#offer" class="hover:text-white transition-colors">05. Phase 1: 3-Week Audit</a></li>
           </ul>
@@ -4713,6 +4715,30 @@
             applyActiveSection('scoping-closer');
           }
         }, { passive: true });
+      }
+
+      // Direct deep-link scrolling for #expertise (preserves #manifesto and other section anchors)
+      const scrollToExpertiseHash = (behavior) => {
+        if (!window.location || window.location.hash !== '#expertise') return;
+        const target = document.getElementById('expertise');
+        if (!target) return;
+        if (mobileMenu) mobileMenu.classList.add('hidden');
+        try {
+          const prefersReduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+          target.scrollIntoView({ behavior: prefersReduced ? 'auto' : (behavior || 'smooth'), block: 'start' });
+        } catch (_) {
+          target.scrollIntoView(true);
+        }
+        applyActiveSection('manifesto');
+      };
+
+      if (window.location && window.location.hash === '#expertise') {
+        requestAnimationFrame(() => setTimeout(() => scrollToExpertiseHash('smooth'), 60));
+      }
+      if (typeof window.addEventListener === 'function') {
+        window.addEventListener('hashchange', () => {
+          if (window.location && window.location.hash === '#expertise') scrollToExpertiseHash('smooth');
+        });
       }
     })();
   </script>
