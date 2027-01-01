@@ -1,6 +1,6 @@
 # Continuum DX Advisory — QA Handoff Dossier
 
-Generated: 2026-12-26T20:39:45.236Z
+Generated: 2026-12-26T21:31:22.800Z
 Shared App URL: https://ais-pre-d2gxd5ycv6eiwamu4xayfb-309353613922.us-east5.run.app
 Dev App URL: https://ais-dev-d2gxd5ycv6eiwamu4xayfb-309353613922.us-east5.run.app
 Live QA Dossier URL: /qa-dossier.md
@@ -24,7 +24,7 @@ Live QA Dossier URL: /qa-dossier.md
 - **Slide-Over Architecture Spec Drawer + CTO/CMO + S-Curve Stage 05**: PASS
 - **Slide-Over Commercial Scope Drawer + Matrix Tab**: PASS
 - **Scoping Modal Diagnostic Auto-Attach**: PASS
-- **Printable 1-Page Executive Brief Dynamic Stamp**: PASS (Prepared for Contentful — Readiness Score: 93/100)
+- **Printable 1-Page Executive Brief Dynamic Stamp**: PASS (Prepared for Contentful · Readiness Score: 93/100)
 - **Print Handler Trigger**: PASS
 
 ---
