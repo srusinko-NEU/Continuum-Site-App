@@ -725,8 +725,8 @@
 
         <!-- Master Final Keynote Audio (Direct Native Output + Fast-Streaming 256k MP3 + WAV Fallback) -->
         <audio id="keynote-master-audio" preload="auto" playsinline>
-          <source src="/assets/audio/CDX_Keynote_TwoStem_Master_48kHz_Stereo.mp3" type="audio/mpeg" />
-          <source src="/assets/audio/CDX_Keynote_TwoStem_Master_48kHz_Stereo.wav" type="audio/wav" />
+          <source src="/assets/audio/CDX_Keynote_TwoStem_Master_48kHz_Stereo.mp3?v=3" type="audio/mpeg" />
+          <source src="/assets/audio/CDX_Keynote_TwoStem_Master_48kHz_Stereo.wav?v=3" type="audio/wav" />
         </audio>
 
         <!-- Framed Editorial Motion Stage + Dedicated Lower-Third Caption Band (Zero Overlap) -->
@@ -837,7 +837,7 @@
             <span id="audio-playback-notice-text" class="break-words"></span>
             <div class="flex items-center gap-3 shrink-0">
               <button type="button" onclick="retryKeynoteAudio()" class="px-2.5 py-1 rounded border border-amberGold/50 hover:bg-amberGold/20 text-white uppercase tracking-wider text-[10px] transition-colors">Retry Audio</button>
-              <a href="/assets/audio/CDX_Keynote_TwoStem_Master_48kHz_Stereo.mp3" target="_blank" rel="noopener" class="underline underline-offset-2 text-amberGold hover:text-white text-[10px] uppercase tracking-wider">Open MP3</a>
+              <a href="/assets/audio/CDX_Keynote_TwoStem_Master_48kHz_Stereo.mp3?v=3" target="_blank" rel="noopener" class="underline underline-offset-2 text-amberGold hover:text-white text-[10px] uppercase tracking-wider">Open MP3</a>
             </div>
           </div>
         </div>
@@ -2724,7 +2724,7 @@
     };
 
     // ==================== 15-BEAT KEYNOTE CANVAS ENGINE ====================
-    const BASELINE_KEYNOTE_DURATION = 127.0;
+    const BASELINE_KEYNOTE_DURATION = 126.14;
     let KEYNOTE_TOTAL_DURATION = BASELINE_KEYNOTE_DURATION;
 
     const masterAudio = document.getElementById('keynote-master-audio');
@@ -2756,28 +2756,28 @@
 
     const ACT_CUES = [
       { act: 'ACT I', start: 0.0, label: 'Act I: The Spend', accent: '#60A5FA' },
-      { act: 'ACT II', start: 25.0, label: 'Act II: The Leak', accent: '#F59E0B' },
-      { act: 'ACT III', start: 50.0, label: 'Act III: The Math', accent: '#94A3B8' },
-      { act: 'ACT IV', start: 77.0, label: 'Act IV: The Work', accent: '#60A5FA' },
-      { act: 'ACT V', start: 107.0, label: 'Act V: The Close', accent: '#E2E8F0' }
+      { act: 'ACT II', start: 23.6, label: 'Act II: The Leak', accent: '#F59E0B' },
+      { act: 'ACT III', start: 50.05, label: 'Act III: The Math', accent: '#94A3B8' },
+      { act: 'ACT IV', start: 76.65, label: 'Act IV: The Work', accent: '#60A5FA' },
+      { act: 'ACT V', start: 106.7, label: 'Act V: The Close', accent: '#E2E8F0' }
     ];
 
     const BASELINE_BEATS = [
       { t: 0.0, act: 0, scene: 'capital-bar', accent: '#60A5FA', caption: 'For two years, boards approved large AI budgets and expected a clear return.' },
-      { t: 8.0, act: 0, scene: 'four-copilots', accent: '#94A3B8', caption: 'Much of the money bought demos, roadshows, and four copilots summarizing the same meetings.' },
-      { t: 16.0, act: 0, scene: 'cfo-pnl', hardCut: true, accent: '#F59E0B', caption: 'Then the CFO asked a simple question: where is the margin in the P&L?' },
-      { t: 25.0, act: 1, scene: 'license-vs-margin', accent: '#F59E0B', caption: 'Vendors implied buying enough licenses would create margin by itself. It does not.' },
-      { t: 33.0, act: 1, scene: 'approval-barrier', accent: '#F59E0B', caption: 'Teams create fifty campaign variants in ten minutes, then wait eleven business days for approval.' },
-      { t: 41.0, act: 1, scene: 'leak-bars', accent: '#EF4444', caption: 'Pilots keep billing, unused seats renew, and work slows down before revenue arrives.' },
-      { t: 50.0, act: 2, scene: 'rented-parity', accent: '#94A3B8', caption: 'After seventeen years in enterprise delivery, I know renting the same tools gives no edge.' },
-      { t: 58.0, act: 2, scene: 'ratio-70-20-10', accent: '#60A5FA', caption: 'Seventy percent of the return comes from operating discipline, twenty from connected data, ten from the model.' },
-      { t: 67.0, act: 2, scene: 'handoff-chasm', accent: '#EF4444', caption: 'Margin leaks between the strategy deck and the backlog because nobody owns the handoff, or the result.' },
-      { t: 77.0, act: 3, scene: 'approved-budget', accent: '#60A5FA', caption: 'Continuum DX adds no new lab. We use the budget you already approved.' },
-      { t: 86.0, act: 3, scene: 'operating-bridge', accent: '#60A5FA', caption: 'In Sitecore, Adobe, Salesforce, Contentful, and Optimizely, we put spend caps, policy gates, and compliance checks into daily workflow.' },
-      { t: 96.0, act: 3, scene: 'compression-deltas', accent: '#60A5FA', caption: 'Reviews move from weeks to hours. Campaigns ship sooner, less work is redone, less money is wasted.' },
-      { t: 107.0, act: 4, scene: 'close-pilots', accent: '#E2E8F0', caption: 'Pilots are easy to start. Production must pay for itself.' },
-      { t: 113.0, act: 4, scene: 'close-split', accent: '#E2E8F0', caption: 'Ship faster to make more. Govern tightly to keep more.' },
-      { t: 118.0, act: 4, scene: 'close-lockup', accent: '#E2E8F0', caption: 'We are Continuum DX Advisory, built for the space between strategy and execution.' }
+      { t: 8.2, act: 0, scene: 'four-copilots', accent: '#94A3B8', caption: 'Much of the money bought demos, roadshows, and four copilots summarizing the same meetings.' },
+      { t: 15.35, act: 0, scene: 'cfo-pnl', hardCut: true, accent: '#F59E0B', caption: 'Then the CFO asked a simple question: where is the margin in the P&L?' },
+      { t: 23.6, act: 1, scene: 'license-vs-margin', accent: '#F59E0B', caption: 'Vendors implied buying enough licenses would create margin by itself. It does not.' },
+      { t: 31.9, act: 1, scene: 'approval-barrier', accent: '#F59E0B', caption: 'Teams create fifty campaign variants in ten minutes, then wait eleven business days for approval.' },
+      { t: 39.7, act: 1, scene: 'leak-bars', accent: '#EF4444', caption: 'Pilots keep billing, unused seats renew, and work slows down before revenue arrives.' },
+      { t: 50.05, act: 2, scene: 'rented-parity', accent: '#94A3B8', caption: 'After seventeen years in enterprise delivery, I know renting the same tools gives no edge.' },
+      { t: 56.75, act: 2, scene: 'ratio-70-20-10', accent: '#60A5FA', caption: 'Seventy percent of the return comes from operating discipline, twenty from connected data, ten from the model.' },
+      { t: 65.25, act: 2, scene: 'handoff-chasm', accent: '#EF4444', caption: 'Margin leaks between the strategy deck and the backlog because nobody owns the handoff, or the result.' },
+      { t: 76.65, act: 3, scene: 'approved-budget', accent: '#60A5FA', caption: 'Continuum DX adds no new lab. We use the budget you already approved.' },
+      { t: 84.9, act: 3, scene: 'operating-bridge', accent: '#60A5FA', caption: 'In Sitecore, Adobe, Salesforce, Contentful, and Optimizely, we put spend caps, policy gates, and compliance checks into daily workflow.' },
+      { t: 96.75, act: 3, scene: 'compression-deltas', accent: '#60A5FA', caption: 'Reviews move from weeks to hours. Campaigns ship sooner, less work is redone, less money is wasted.' },
+      { t: 106.7, act: 4, scene: 'close-pilots', accent: '#E2E8F0', caption: 'Pilots are easy to start. Production must pay for itself.' },
+      { t: 111.35, act: 4, scene: 'close-split', accent: '#E2E8F0', caption: 'Ship faster to make more. Govern tightly to keep more.' },
+      { t: 116.85, act: 4, scene: 'close-lockup', accent: '#E2E8F0', caption: 'We are Continuum DX Advisory, built for the space between strategy and execution.' }
     ];
 
     const KEYNOTE_BEATS = BASELINE_BEATS.map(b => Object.assign({}, b));
@@ -3516,7 +3516,7 @@
       const errObj = (masterAudio && masterAudio.error) || null;
       const errCode = errObj ? errObj.code : (errOverride && errOverride.name ? errOverride.name : 'none');
       const errMsg = errObj && errObj.message ? errObj.message : (errOverride && errOverride.message ? errOverride.message : '');
-      const resolvedSrc = (masterAudio && (masterAudio.currentSrc || masterAudio.src)) || lastFailedSource || '/assets/audio/CDX_Keynote_TwoStem_Master_48kHz_Stereo.mp3';
+      const resolvedSrc = (masterAudio && (masterAudio.currentSrc || masterAudio.src)) || lastFailedSource || '/assets/audio/CDX_Keynote_TwoStem_Master_48kHz_Stereo.mp3?v=3';
       return {
         errorCode: errCode,
         errorMessage: errMsg,
