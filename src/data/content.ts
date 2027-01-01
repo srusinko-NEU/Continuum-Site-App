@@ -587,7 +587,7 @@ export const FOUNDER_BIO = {
   firm: 'Continuum DX Advisory',
   parentEntity: 'SMR Holdings LLC',
   email: 'sean@continuum-dx.com',
-  altEmail: 'srusinko@gmail.com',
+  altEmail: 'sean@continuum-dx.com',
   domain: 'continuum-dx.com',
   summary:
     'Sean Rusinko is a veteran enterprise digital transformation executive with over 17 years at the intersection of Digital Experience Platforms (DXP), Composable Web Architecture, and Go-To-Market strategy. Having led global optimization strategies at Sitecore, executive consulting at Verndale, and enterprise solution leadership across Progress Software and Salsify, Sean has architected digital experience playbooks and multi-million dollar transformation programs for Global 2000 enterprises across Sitecore, Contentful, Optimizely, Adobe, and Salesforce ecosystems.',

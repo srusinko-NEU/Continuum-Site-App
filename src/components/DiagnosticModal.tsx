@@ -137,7 +137,7 @@ export const DiagnosticModal: React.FC<DiagnosticModalProps> = ({
 
       setSubmittedData({
         confirmationId: data.confirmationId || `CDX-${Date.now().toString(36).toUpperCase()}`,
-        directMailtoUri: data.directMailtoUri || `mailto:sean@continuum-dx.com?cc=srusinko@gmail.com&subject=Architecture Diagnostic: ${encodeURIComponent(formState.activeDxStack)}&body=Name: ${encodeURIComponent(formState.name)}%0AEmail: ${encodeURIComponent(formState.email)}%0ACompany: ${encodeURIComponent(formState.company)}`,
+        directMailtoUri: data.directMailtoUri || `mailto:sean@continuum-dx.com?subject=Architecture Diagnostic: ${encodeURIComponent(formState.activeDxStack)}&body=Name: ${encodeURIComponent(formState.name)}%0AEmail: ${encodeURIComponent(formState.email)}%0ACompany: ${encodeURIComponent(formState.company)}`,
         platform: formState.activeDxStack
       });
     } catch (err) {
@@ -145,11 +145,11 @@ export const DiagnosticModal: React.FC<DiagnosticModalProps> = ({
       // Fallback direct mailto construction
       const fallbackSubject = encodeURIComponent(`[Continuum DX Audit Hook] ${formState.activeDxStack} - ${formState.company || formState.email}`);
       const fallbackBody = encodeURIComponent(
-        `Executive Architecture Diagnostic Request\n\nName: ${formState.name}\nEmail: ${formState.email}\nOrganization: ${formState.company}\nPlatform: ${formState.activeDxStack}\nScope: ${formState.selectedOffering}\nBottleneck: ${formState.primaryBottleneck}\nSpend: ${formState.annualSpend}\nTimeline: ${formState.timeline}\nNotes: ${formState.notes}\n\nForwarded to: sean@continuum-dx.com | cc: srusinko@gmail.com`
+        `Executive Architecture Diagnostic Request\n\nName: ${formState.name}\nEmail: ${formState.email}\nOrganization: ${formState.company}\nPlatform: ${formState.activeDxStack}\nScope: ${formState.selectedOffering}\nBottleneck: ${formState.primaryBottleneck}\nSpend: ${formState.annualSpend}\nTimeline: ${formState.timeline}\nNotes: ${formState.notes}\n\nForwarded to: sean@continuum-dx.com`
       );
       setSubmittedData({
         confirmationId: `CDX-${Date.now().toString(36).toUpperCase()}`,
-        directMailtoUri: `mailto:sean@continuum-dx.com?cc=srusinko@gmail.com&subject=${fallbackSubject}&body=${fallbackBody}`,
+        directMailtoUri: `mailto:sean@continuum-dx.com?subject=${fallbackSubject}&body=${fallbackBody}`,
         platform: formState.activeDxStack
       });
     } finally {

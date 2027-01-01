@@ -421,7 +421,7 @@ export const AdvisoryInsightsVideo: React.FC<AdvisoryInsightsVideoProps> = ({ on
                 Continuum delivers customized keynote addresses and executive workshops on AI Center of Excellence operating models for Global 2000 leadership summits.
               </p>
               <a
-                href="mailto:sean@continuum-dx.com?cc=srusinko@gmail.com&subject=Keynote%20or%20Advisory%20Presentation%20Inquiry"
+                href="mailto:sean@continuum-dx.com?subject=Keynote%20or%20Advisory%20Presentation%20Inquiry"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E28D75] hover:text-white transition-colors"
               >
                 <span>Inquire about keynote availability</span>

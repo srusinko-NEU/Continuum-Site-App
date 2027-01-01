@@ -40,7 +40,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenScheduler, onOpenDiagnosti
             </button>
 
             <a
-              href="mailto:sean@continuum-dx.com?cc=srusinko@gmail.com&subject=Continuum%20DX%20Advisory%20Inquiry"
+              href="mailto:sean@continuum-dx.com?subject=Continuum%20DX%20Advisory%20Inquiry"
               className="btn-ghost-secondary w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold rounded-xl whitespace-nowrap"
             >
               <Mail className="w-4 h-4 text-cyan-400" />

@@ -158,8 +158,7 @@ app.post('/api/partner-inquiry', (req, res) => {
     notes: notes || 'Direct advisory inquiry from continuum-dx.com',
     timeline: timeline || 'Immediate (Next 30–60 Days)',
     source: source || 'Continuum DX Advisory Web Platform',
-    recipientEmail: 'sean@continuum-dx.com',
-    ccEmail: 'srusinko@gmail.com'
+    recipientEmail: 'sean@continuum-dx.com'
   };
 
   // Persist to disk
@@ -189,10 +188,10 @@ ${leadRecord.notes}
 
 ---
 Dispatched via Continuum DX Advisory (continuum-dx.com)
-Forwarded to: sean@continuum-dx.com | cc: srusinko@gmail.com`
+Forwarded to: sean@continuum-dx.com`
   );
 
-  const directMailtoUri = `mailto:sean@continuum-dx.com?cc=srusinko@gmail.com&subject=${emailSubject}&body=${emailBody}`;
+  const directMailtoUri = `mailto:sean@continuum-dx.com?subject=${emailSubject}&body=${emailBody}`;
 
   console.log(`[Continuum DX] New Partner Hook Inbound for ${platform} from ${email} (${company}) -> Dispatched to sean@continuum-dx.com`);
 

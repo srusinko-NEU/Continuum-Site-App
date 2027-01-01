@@ -150,7 +150,7 @@ ${matchedStage.keyActions.map((a, i) => `${i + 1}. ${a}`).join('\n')}
 ADVISORY PRACTICE:
 Continuum DX Advisory (SMR Holdings LLC)
 Sean Rusinko, Founder & Managing Director
-Email: srusinko@gmail.com`;
+Email: sean@continuum-dx.com`;
   };
 
   const handleCopyReport = async () => {
